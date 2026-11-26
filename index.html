@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Power Hour">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16233a">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Power Hour · TEST COPY</title>
+<style>
+:root {
+  color-scheme: light;
+  --navy:#16233a; --ink:#19263a; --muted:#4b5b71; --border:#d8e0eb;
+  --surface:#f1f4f8; --green:#08743e; --mint:#e4f4eb; --red:#a41f36; --rose:#fff0f2;
+  font: 15px/1.35 system-ui, -apple-system, sans-serif; color:var(--ink);
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+html, body { height:100%; margin:0; background:#222b3b }
+button, input { font:inherit; color:inherit }
+button { cursor:pointer; font-weight:700 }
+button:disabled { cursor:default; color:var(--muted); background:var(--surface) }
+:focus-visible { outline:3px solid #1956ca; outline-offset:2px }
+header :focus-visible, .feedback :focus-visible { outline-color:#ffda77 }
+h1,h2,h3,p,ul,blockquote { margin:0 }
+.stage { height:100vh; height:100dvh; max-width:430px; margin:0 auto; overflow:hidden; background:var(--surface); display:flex; flex-direction:column; position:relative }
+header { background:var(--navy); color:white; padding:calc(8px + env(safe-area-inset-top)) 14px 8px; display:grid; grid-template-columns:1fr auto; gap:8px 14px; align-items:center }
+.brand { font-size:21px; font-weight:800; letter-spacing:-.025em }
+.testcopy { justify-self:end; color:#583c00; background:#ffdc83; border-radius:999px; padding:4px 9px; font-size:13px; font-weight:800; white-space:nowrap }
+.session { font-size:13px; display:flex; align-items:center; gap:8px; font-variant-numeric:tabular-nums; flex-wrap:wrap }
+.session strong { white-space:nowrap }
+.session .timer { color:#d4deed }
+.controls { display:flex; justify-content:end; gap:8px }
+.controls button { min-height:44px; min-width:50px; border:0; border-radius:8px; padding:0 13px; background:#34435b; color:white }
+.controls .end { background:#a91f38 }
+.controls button:disabled { color:#dde5ef; background:#34435b; opacity:.6 }
+.layout { flex:1; min-height:0; display:flex; flex-direction:column }
+.lead-column { display:contents }
+.details, .results { background:white; min-height:0 }
+.details { border:1px solid var(--border); border-radius:14px; padding:11px 13px; margin:8px 12px; flex:1; overflow:auto }
+.details h1 { font-size:25px; line-height:1.12; letter-spacing:-.035em }
+.address { margin-top:4px; color:var(--muted); font-size:14px }
+.secondary { color:var(--muted); font-size:13px; font-weight:650 }
+.context { margin-top:8px; color:var(--muted); font-size:13px }
+.context strong { color:var(--ink) }
+.why { color:var(--ink); margin-top:9px; font-size:14px; line-height:1.35 }
+.why strong { color:var(--red); padding-right:4px }
+blockquote { margin-top:10px; padding:8px 11px 9px; background:#edf3ff; border-left:3px solid #2c59bb; border-radius:0 9px 9px 0; color:#1c3462; font-size:15px; line-height:1.35 }
+blockquote strong { display:block; font-size:13px; margin-bottom:3px; letter-spacing:.06em; text-transform:uppercase }
+.history { margin-top:8px }
+.history h2, .panel-title { font-size:13px; letter-spacing:.055em; text-transform:uppercase; font-weight:800 }
+.history ul { list-style:none; padding:3px 0 0; margin:0; font-size:13px; color:var(--muted) }
+.history li { padding:2px 0; border-bottom:1px solid #edf0f4 }
+.history li:last-child { border:0 }
+.call-area { padding:0 12px 9px }
+.call-status { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:5px; font-size:13px; color:var(--green) }
+.call-status.ended { color:var(--red) }
+.call-status strong { font-weight:800; white-space:pre-wrap; font-variant-numeric:tabular-nums }
+.call { border:0; border-radius:11px; background:var(--green); color:white; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 13px; min-height:52px; width:100%; text-align:left; text-decoration:none; -webkit-tap-highlight-color:transparent }
+.call strong { font-size:18px; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+.chip { white-space:nowrap; font-size:13px; font-weight:800; border-radius:999px; padding:3px 8px; color:#095932; background:var(--mint) }
+.chip.unknown { color:#32445e; background:#edf2fb }
+.chip.bad { color:#793648; background:var(--rose) }
+.call.live { background:var(--red) }
+.call.returned { background:var(--navy); color:white }
+.call:disabled:not(.returned) { background:#e8edf5; color:#34435b }
+.call-number { font-size:13px; white-space:nowrap; font-variant-numeric:tabular-nums }
+.call.blocked { background:var(--rose); color:var(--red); cursor:default; padding-block:9px }
+.backup { min-height:44px; width:100%; margin-top:5px; background:white; border:1px solid #a8b6c9; border-radius:9px; font-size:13px }
+.results { flex:none; border-top:1px solid var(--border); padding:9px 12px calc(8px + env(safe-area-inset-bottom)) }
+.result-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px }
+.hint, .next { font-size:13px; color:var(--muted) }
+.hint { text-align:right; max-width:242px; line-height:1.15 }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
+.result { min-height:48px; padding:3px 4px; line-height:1.12; font-size:13px; background:white; border:1px solid #a8b6c9; border-radius:9px }
+.result.good { color:#075c33; background:var(--mint); border-color:#79af92 }
+.result.dnc { color:var(--red); background:var(--rose); border-color:#d193a0 }
+.result:active:not(:disabled), .backup:active { background:#dfe8f6 }
+.result.priority:not(:disabled) { background:#edf3ff; border-color:#607eaf; color:#1c3462 }
+.result.dnc { position:relative; isolation:isolate; overflow:hidden; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
+.result.dnc small { display:block; margin-top:2px; font-size:13px }
+.result.dnc::before { content:""; position:absolute; z-index:-1; inset:0; background:#efbbc5; transform:scaleX(0); transform-origin:left }
+.result.dnc.holding::before { transform:scaleX(1); transition:transform 1s linear }
+.stage .result:disabled { color:#34435b; background:#e8edf5; border-color:#acb8ca; border-style:dashed }
+.stage .result.dnc:disabled { color:#793648; background:#f7ebee; border-color:#c49aa4 }
+.note-row { display:flex; gap:8px; margin-top:9px }
+.note-row input { min-width:0; flex:1; height:44px; padding:0 10px; border:1px solid #a8b6c9; border-radius:9px; font-size:16px }
+.note-row input::placeholder { color:var(--muted); opacity:1 }
+.skip { min-height:44px; padding:0 15px; border:0; border-radius:9px; background:#e8edf5; margin-left:auto }
+.next-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px }
+.next strong { color:var(--ink); font-size:16px; font-weight:800 }
+.next-address { display:block }
+.feedback { position:absolute; left:12px; right:12px; bottom:calc(var(--action-height, 340px) + 4px); z-index:2; display:flex; align-items:center; justify-content:space-between; gap:10px; border-radius:10px; background:var(--navy); color:white; padding:5px 7px 5px 12px; font-size:13px; box-shadow:0 3px 12px #14223730 }
+.feedback.error { background:#7d1628 }
+.feedback button { min-height:44px; border:0; border-radius:7px; padding:0 12px; color:var(--navy); background:#fff }
+.announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+dialog { width:min(340px,90%); padding:20px; border:1px solid var(--border); border-radius:14px; color:var(--ink); background:white }
+dialog::backdrop { background:#16233a88 }
+dialog h2 { font-size:19px; margin-bottom:8px }
+dialog label { display:grid; gap:6px; margin-top:10px }
+dialog input, dialog button { min-height:44px; border:1px solid #a8b6c9; border-radius:8px; padding:0 10px; background:white }
+.dialog-actions { display:flex; justify-content:end; gap:8px; margin-top:14px }
+dialog .confirm { background:var(--navy); color:white; border-color:var(--navy) }
+</style>
+</head>
+<body>
+<main class="stage" id="app">
+  <header>
+    <div class="brand">Power Hour</div>
+    <div class="testcopy" title="Connected to CRM COPY - Dialer Test, not the live CRM">TEST COPY</div>
+    <div class="session"><strong id="count">Loading…</strong><span class="timer" id="timer">00:00</span><span class="timer" id="clock"></span></div>
+    <div class="controls"><button data-action="pause" id="pauseBtn">Pause</button><button class="end" data-action="end" id="endBtn">End</button></div>
+  </header>
+  <div class="layout">
+    <div class="lead-column">
+      <section class="details" aria-label="Lead details">
+        <h1 tabindex="-1" id="leadName">Loading…</h1>
+        <p class="address" id="leadAddress"></p>
+        <div class="context" id="context" hidden>
+          <p id="stageNext"></p>
+          <p class="why" id="why"></p>
+          <blockquote><strong>Opener</strong><span id="opener"></span></blockquote>
+        </div>
+        <section class="history" id="history" hidden>
+          <h2>Last 3 notes</h2>
+          <ul id="notes"></ul>
+        </section>
+      </section>
+      <div class="call-area" id="callArea" hidden>
+        <div class="call-status" id="callStatusWrap"><strong id="callStatus"></strong></div>
+        <!-- Real tel: link. Only dials when the user taps it. -->
+        <a class="call" id="callLink" href="#" rel="noopener" hidden><strong id="callLinkText"></strong><span class="chip" id="callChip"></span></a>
+        <button class="call" id="callBtn" type="button" data-action="back" hidden><strong id="callBtnText"></strong><span class="call-number" id="callBtnNum"></span></button>
+        <div class="call blocked" id="blockedBox" hidden><strong>Do not call</strong><span>Number blocked</span></div>
+        <button class="backup" data-action="backup" id="backupBtn" type="button" hidden></button>
+      </div>
+    </div>
+    <section class="results" id="results" aria-label="Call results">
+      <div class="result-head"><h2 class="panel-title">Call result</h2><p class="hint" id="hint"></p></div>
+      <div class="grid">
+        <button class="result" data-result="Left VM">Left VM</button>
+        <button class="result" data-result="Busy">Busy</button>
+        <button class="result good" data-result="Interested">Interested</button>
+        <button class="result" data-result="Wrong number">Wrong number</button>
+        <button class="result" data-result="Bad number">Bad number</button>
+        <button class="result" data-result="Call back">Call back (date)</button>
+        <button class="result priority" data-result="No answer">No answer</button>
+        <button class="result priority" data-result="Not interested">Not interested</button>
+        <button class="result dnc" id="dncBtn" data-result="Do not call" aria-label="Do not call" aria-describedby="dnc-hint" aria-haspopup="dialog">Do not call<small id="dnc-hint">Hold to confirm</small></button>
+      </div>
+      <div class="note-row"><input type="text" id="note" maxlength="500" aria-label="Optional call note" placeholder="Add a note (optional)"></div>
+      <div class="next-row"><p class="next" id="next"></p><button class="skip" id="skipBtn" data-action="skip" type="button">Skip</button></div>
+    </section>
+  </div>
+  <div class="announcement" role="status" id="status"></div>
+  <div class="feedback" id="feedback" hidden><span id="feedbackText"></span><button data-action="undo" id="undoBtn" type="button">Undo</button></div>
+  <dialog id="callbackDialog" aria-label="Schedule callback">
+    <form method="dialog">
+      <h2>Schedule callback</h2>
+      <label>Callback date <input type="date" id="callbackDate" required></label>
+      <div class="dialog-actions"><button value="cancel" formnovalidate>Cancel</button><button class="confirm" value="save">Save &amp; next</button></div>
+    </form>
+  </dialog>
+  <dialog id="dncDialog" aria-labelledby="dnc-title" aria-describedby="dnc-description">
+    <form method="dialog">
+      <h2 id="dnc-title">Do not call?</h2>
+      <p id="dnc-description">Block this contact’s numbers, including any backup, and advance to the next lead.</p>
+      <div class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button class="confirm" value="block">Block &amp; next</button></div>
+    </form>
+  </dialog>
+  <dialog id="finishDialog" aria-label="Session ended">
+    <form method="dialog">
+      <h2>Session ended</h2>
+      <p id="finishText">Your Power Hour session has ended.</p>
+      <div class="dialog-actions"><button class="confirm">Close</button></div>
+    </form>
+  </dialog>
+</main>
+<script>
+/* ===== API CLIENT BEGIN (extracted and tested by test-api-client.mjs; keep self-contained) =====
+ * Talks to the Apps Script JSON API at the /exec URL. No Google cookies are ever sent:
+ *   - credentials:'omit' on every request
+ *   - no custom headers at all, so every request is a CORS "simple request" (no preflight);
+ *     we never set Content-Type: application/json
+ * Transport choice: plain GET for everything (getQueue, logResult, undoResult). Mutations pass
+ * ?api=logResult&payload=<urlencoded JSON>. Apps Script answers /exec with a 302 to
+ * script.googleusercontent.com, and browsers turn a redirected POST into a GET, which is flaky.
+ * GET follows the redirect reliably. We never auto-retry a mutation (a lost response could
+ * otherwise log a call twice); the UI shows "Not saved" and the user decides.
+ */
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycbx0DZg96AGqdTtOnx9rSdc4d2J-iWnkUbz5bmY9uzHpam7qtLfdy9FZB8gy3D0fJizn/exec';
+
+function createApiClient(fetchFn, execUrl) {
+  async function call(action, payload) {
+    const qs = new URLSearchParams({ api: action });
+    if (payload !== undefined) qs.set('payload', JSON.stringify(payload));
+    qs.set('_', Date.now().toString(36) + Math.random().toString(36).slice(2, 6)); // defeat caches
+    let res;
+    try {
+      res = await fetchFn(execUrl + '?' + qs.toString(), { method: 'GET', credentials: 'omit', redirect: 'follow' });
+    } catch (e) {
+      throw new Error('Network error. Check your connection and try again.');
+    }
+    if (!res.ok) throw new Error('Server error (HTTP ' + res.status + ').');
+    let env;
+    try { env = JSON.parse(await res.text()); } catch (e) { throw new Error('Unexpected response from server.'); }
+    if (!env || env.ok !== true) throw new Error((env && env.error) || 'Request failed.');
+    return env.data;
+  }
+  return {
+    getQueue: () => call('getQueue'),
+    logResult: p => call('logResult', p),
+    undoResult: u => call('undoResult', u)
+  };
+}
+/* ===== API CLIENT END ===== */
+
+const api = createApiClient((u, o) => fetch(u, o), EXEC_URL);
+
+const $ = id => document.getElementById(id);
+const TZ = 'America/Chicago';
+let leads = [];
+let numbers = [];            // [{d, cid, status}]
+let cur = -1;                // index into leads, -1 = complete
+let phase = 'ready';         // ready | live | returned
+let useBackup = false;
+let leftPage = false;        // page was hidden/blurred since the Call tap
+let paused = false, ended = false, busy = false, loaded = false, loadError = '';
+let last = null;             // last logged action (for Undo)
+let undoTimer, holdTimer;
+let loggedCount = 0;
+let elapsedMs = 0, tickStart = Date.now();
+
+const digits = v => String(v || '').replace(/\D/g, '').slice(-10);
+const fmt = v => { const d = digits(v); return d.length === 10 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : String(v || ''); };
+const isBad = s => s === 'dnc' || s === 'bad';
+
+/* ---------- number / lead state ---------- */
+function statusOf(d) {
+  const row = numbers.find(n => n.d === d);
+  return row ? String(row.status || 'unknown').toLowerCase() : null;
+}
+function contactBlocked(cid) {
+  return !!cid && numbers.some(n => n.cid === cid && String(n.status).toLowerCase() === 'dnc');
+}
+function plan(lead) {
+  if (contactBlocked(lead.contactId)) return { callable: false, blocked: true };
+  const pS = lead.phone ? (statusOf(lead.phone) || String(lead.phoneStatus || 'unknown').toLowerCase()) : 'bad';
+  const bS = lead.backupPhone ? (statusOf(lead.backupPhone) || 'unknown') : 'bad';
+  const primaryOk = !!lead.phone && !isBad(pS);
+  const backupOk = !!lead.backupPhone && !isBad(bS);
+  return { callable: primaryOk || backupOk, primaryOk, backupOk, pS, bS, defaultBackup: !primaryOk && backupOk };
+}
+function nextCallable(from) {
+  for (let i = from + 1; i < leads.length; i++) if (plan(leads[i]).callable) return i;
+  return -1;
+}
+function applyChange(c, key) {
+  const status = key === 'to' ? c.to : c.from;
+  const row = numbers.find(n => n.d === c.d && (n.cid || '') === (c.cid || '')) || numbers.find(n => n.d === c.d);
+  if (row) row.status = status; else numbers.push({ d: c.d, cid: c.cid, status });
+}
+
+/* ---------- render ---------- */
+function render() {
+  const lead = cur >= 0 ? leads[cur] : null;
+  const complete = loaded && !lead;
+  const p = lead ? plan(lead) : null;
+  const blocked = !!lead && !!p && !p.callable && p.blocked;
+  const inactive = !lead || paused || ended || blocked;
+  if (lead && p.callable) {
+    if (useBackup && !p.backupOk) useBackup = false;
+    if (!useBackup && !p.primaryOk) useBackup = true;
+  }
+  const number = lead ? (useBackup ? lead.backupPhone : lead.phone) : '';
+  const nStatus = number ? (statusOf(number) || (useBackup ? 'unknown' : String(lead.phoneStatus || 'unknown').toLowerCase())) : '';
+  const targetFirst = lead ? (useBackup && lead.backupName ? lead.backupFirst : lead.firstName) : '';
+
+  $('count').textContent = !loaded ? 'Loading…' : complete ? 'Queue complete' : `${cur + 1} of ${leads.length}`;
+  $('leadName').textContent = loadError ? 'Could not load queue' : !loaded ? 'Loading…' : lead ? lead.lead : 'Queue complete';
+  $('leadAddress').textContent = loadError || (lead ? lead.address
+    : loaded ? `${loggedCount} result${loggedCount === 1 ? '' : 's'} logged. No more callable leads.` : '');
+  $('context').hidden = !lead;
+  $('history').hidden = !lead;
+  if (lead) {
+    const sn = $('stageNext');
+    sn.textContent = '';
+    const b1 = document.createElement('strong'); b1.textContent = lead.stage || '—';
+    const b2 = document.createElement('strong'); b2.textContent = lead.nextAction || '—';
+    sn.append('Stage ', b1, ' · Next ', b2);
+    const why = $('why'); why.textContent = '';
+    const wl = document.createElement('strong'); wl.textContent = 'Why';
+    why.append(wl, lead.why || 'No reason on file');
+    $('opener').textContent = useBackup && lead.backupOpener ? lead.backupOpener : lead.opener;
+    const ul = $('notes'); ul.textContent = '';
+    const notes = lead.notes.length ? lead.notes : ['No notes yet'];
+    for (const n of notes) { const li = document.createElement('li'); li.textContent = n; ul.append(li); }
+  }
+
+  $('callArea').hidden = !lead;
+  const status = blocked ? 'Do not call' : ended ? 'Session ended' : paused ? 'Session paused'
+    : phase === 'live' ? '● On a call · tap when you are back'
+    : phase === 'returned' ? 'Call ended · Choose a result' : 'Ready to call';
+  $('callStatus').textContent = status;
+  $('callStatusWrap').classList.toggle('ended', ended || blocked || phase === 'returned');
+
+  const canCall = !!lead && !inactive && !busy && phase === 'ready' && !!number;
+  const link = $('callLink');
+  link.hidden = !canCall;
+  if (canCall) {
+    link.href = 'tel:+1' + number;
+    $('callLinkText').textContent = 'Call ' + fmt(number);
+    const chip = $('callChip');
+    chip.textContent = nStatus === 'good' ? 'Good' : nStatus === 'bad' || nStatus === 'dnc' ? 'Bad' : 'Untested';
+    chip.className = 'chip ' + (nStatus === 'good' ? '' : nStatus === 'bad' ? 'bad' : 'unknown');
+  } else {
+    link.removeAttribute('href');
+  }
+  const cb = $('callBtn');
+  cb.hidden = !lead || blocked || canCall;
+  cb.className = 'call' + (phase === 'live' ? ' live' : phase === 'returned' ? ' returned' : '');
+  cb.disabled = inactive || phase === 'returned' || busy;
+  $('callBtnText').textContent = phase === 'live' ? 'I’m back · End call' : phase === 'returned' ? 'Call ended'
+    : number ? 'Call ' + fmt(number) : '';
+  $('callBtnNum').textContent = number && phase !== 'ready' ? fmt(number) : '';
+  $('blockedBox').hidden = !blocked;
+
+  const showBackup = !!lead && p.callable && p.primaryOk && p.backupOk && !inactive && phase !== 'live';
+  $('backupBtn').hidden = !showBackup;
+  if (showBackup) {
+    $('backupBtn').textContent = useBackup ? `Use ${lead.firstName}’s number`
+      : (lead.backupFirst && lead.backupName ? `Use backup · ${lead.backupFirst}` : 'Use backup number');
+  }
+  $('pauseBtn').textContent = paused ? 'Resume' : 'Pause';
+  $('pauseBtn').disabled = ended || !lead;
+  $('endBtn').disabled = ended;
+
+  const locked = inactive || phase !== 'returned' || busy;
+  for (const b of document.querySelectorAll('.result')) b.disabled = locked;
+  $('skipBtn').disabled = inactive || busy;
+  $('note').disabled = inactive;
+  $('hint').textContent = !loaded ? '' : !lead ? 'Queue complete' : inactive ? status
+    : busy ? 'Saving…' : locked ? 'Results unlock after you return from the call' : 'After hang-up, tap a result to advance';
+
+  const ni = lead ? nextCallable(cur) : -1;
+  const nx = $('next'); nx.textContent = '';
+  if (ni >= 0) {
+    const s = document.createElement('strong'); s.textContent = leads[ni].lead;
+    const a = document.createElement('span'); a.className = 'next-address'; a.textContent = leads[ni].address;
+    nx.append('Next up: ', s, a);
+  } else if (lead) nx.textContent = 'Last callable lead';
+
+  $('app').style.setProperty('--action-height', ($('results').offsetHeight + $('callArea').offsetHeight) + 'px');
+}
+
+function announce(m) { $('status').textContent = m; }
+
+/* ---------- toast / undo ---------- */
+function clearFeedback() {
+  clearTimeout(undoTimer);
+  $('feedback').hidden = true;
+  $('feedback').classList.remove('error');
+  last = null;
+}
+function showToast(message, withUndo, isError) {
+  clearTimeout(undoTimer);
+  $('feedbackText').textContent = message;
+  $('undoBtn').hidden = !withUndo;
+  $('feedback').classList.toggle('error', !!isError);
+  $('feedback').hidden = false;
+  announce(message);
+  undoTimer = setTimeout(() => {
+    if ($('feedback').contains(document.activeElement)) $('leadName').focus();
+    // hide Undo; the Call Log row stays in place
+    $('feedback').hidden = true; last = null;
+  }, withUndo ? 5000 : 4000);
+}
+
+/* ---------- submit result ---------- */
+function submit(result, date = '') {
+  if (busy || ended || paused || cur < 0) return;
+  const lead = leads[cur];
+  const dialed = useBackup ? lead.backupPhone : lead.phone;
+  const snapshot = { idx: cur, useBackup, phase, note: $('note').value };
+  clearFeedback();
+  busy = true; render();
+  api.logResult({ order: lead.order, phone: dialed, result, callbackDate: date,
+    note: result === 'Skip' ? '' : $('note').value })
+    .then(res => {
+      busy = false;
+      res.changes.forEach(c => applyChange(c, 'to'));
+      loggedCount++;
+      last = { ...snapshot, logRow: res.logRow, changes: res.changes, dnc: result === 'Do not call' };
+      cur = nextCallable(snapshot.idx);
+      phase = 'ready'; useBackup = false; leftPage = false;
+      $('note').value = '';
+      render();
+      $('leadName').focus();
+      const msg = result === 'Skip' ? 'Lead skipped' : result === 'Do not call' ? 'Contact numbers blocked'
+        : date ? 'Callback set' : result + ' logged';
+      showToast(msg, true);
+    })
+    .catch(err => {
+      busy = false; render();
+      showToast('Not saved: ' + (err && err.message ? err.message : err), false, true);
+    });
+}
+
+function undo() {
+  if (!last || busy) return;
+  const u = last;
+  clearTimeout(undoTimer);
+  busy = true; render();
+  api.undoResult({ logRow: u.logRow, changes: u.changes })
+    .then(() => {
+      busy = false;
+      u.changes.forEach(c => applyChange(c, 'from'));
+      loggedCount = Math.max(0, loggedCount - 1);
+      cur = u.idx; useBackup = u.useBackup; phase = u.phase; leftPage = false;
+      $('note').value = u.note;
+      last = null;
+      $('feedback').hidden = true;
+      render();
+      $('leadName').focus();
+      announce('Last action undone');
+    })
+    .catch(err => {
+      busy = false; render();
+      showToast('Undo failed: ' + (err && err.message ? err.message : err), false, true);
+    });
+}
+
+/* ---------- call / return detection ---------- */
+function markReturned(why) {
+  if (phase !== 'live') return;
+  phase = 'returned';
+  render();
+  const first = document.querySelector('.result:not(:disabled)');
+  if (first) first.focus();
+  announce('Call ended. Choose a result.');
+}
+$('callLink').addEventListener('click', () => {
+  if (paused || ended || busy || phase !== 'ready') return;
+  // Let the tel: navigation proceed (user-initiated tap); only update UI state afterwards.
+  phase = 'live'; leftPage = false;
+  if (!(last && last.dnc)) clearFeedback();
+  setTimeout(render, 0);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { if (phase === 'live') leftPage = true; }
+  else if (phase === 'live' && leftPage) markReturned();
+});
+window.addEventListener('pagehide', () => { if (phase === 'live') leftPage = true; });
+window.addEventListener('blur', () => { if (phase === 'live') leftPage = true; });
+window.addEventListener('pageshow', () => { if (phase === 'live' && leftPage) markReturned(); });
+window.addEventListener('focus', () => { if (phase === 'live' && leftPage) markReturned(); });
+
+/* ---------- DNC hold ---------- */
+const dnc = $('dncBtn');
+function cancelHold() {
+  clearTimeout(holdTimer);
+  dnc.classList.remove('holding');
+  $('dnc-hint').textContent = 'Hold to confirm';
+}
+dnc.addEventListener('pointerdown', e => {
+  if (dnc.disabled || !e.isPrimary || e.button !== 0) return;
+  cancelHold();
+  dnc.classList.add('holding');
+  $('dnc-hint').textContent = 'Keep holding…';
+  holdTimer = setTimeout(() => { cancelHold(); if (!dnc.disabled) submit('Do not call'); }, 1000);
+});
+for (const ev of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) dnc.addEventListener(ev, cancelHold);
+dnc.addEventListener('pointermove', e => {
+  if (!dnc.classList.contains('holding')) return;
+  const r = dnc.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) cancelHold();
+});
+dnc.addEventListener('contextmenu', e => e.preventDefault());
+$('dncDialog').addEventListener('close', () => {
+  if ($('dncDialog').returnValue === 'block' && !dnc.disabled) submit('Do not call');
+});
+
+/* ---------- callback dialog ---------- */
+const chicagoToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+$('callbackDialog').addEventListener('close', () => {
+  const v = $('callbackDate').value;
+  if ($('callbackDialog').returnValue === 'save' && v) submit('Call back', v);
+});
+
+/* ---------- clicks ---------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  if (b.matches('.result')) {
+    if (b === dnc) { $('dncDialog').returnValue = ''; $('dncDialog').showModal(); }
+    else if (b.dataset.result === 'Call back') {
+      const d = $('callbackDialog'); d.returnValue = '';
+      $('callbackDate').min = chicagoToday(); $('callbackDate').value = '';
+      d.showModal();
+    } else submit(b.dataset.result);
+    return;
+  }
+  switch (b.dataset.action) {
+    case 'back': markReturned(); break;
+    case 'skip': submit('Skip'); break;
+    case 'backup':
+      cancelHold();
+      clearFeedback();
+      useBackup = !useBackup; phase = 'ready'; leftPage = false;
+      render();
+      announce(useBackup ? 'Backup number selected' : 'Primary number selected');
+      break;
+    case 'pause':
+      cancelHold(); clearFeedback();
+      if (!paused) elapsedMs += Date.now() - tickStart; else tickStart = Date.now();
+      paused = !paused;
+      render(); announce(paused ? 'Session paused' : 'Session resumed');
+      break;
+    case 'end':
+      clearFeedback(); cancelHold();
+      if (!paused) elapsedMs += Date.now() - tickStart;
+      ended = true;
+      $('finishText').textContent = `Your Power Hour session has ended. ${loggedCount} result${loggedCount === 1 ? '' : 's'} logged (${$('timer').textContent}).`;
+      $('finishDialog').showModal();
+      render();
+      break;
+    case 'undo': undo(); break;
+  }
+});
+$('finishDialog').addEventListener('close', () => $('leadName').focus());
+
+/* ---------- session clock (America/Chicago) ---------- */
+const clockFmt = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+function tick() {
+  const ms = elapsedMs + (paused || ended ? 0 : Date.now() - tickStart);
+  const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  const p2 = n => String(n).padStart(2, '0');
+  $('timer').textContent = (h ? h + ':' : '') + p2(m) + ':' + p2(sec);
+  $('clock').textContent = clockFmt.format(new Date()) + ' CT';
+}
+setInterval(tick, 1000); tick();
+
+/* ---------- boot ---------- */
+render();
+api.getQueue()
+  .then(data => {
+    leads = data.leads; numbers = data.numbers; loaded = true;
+    cur = nextCallable(-1);
+    tickStart = Date.now(); elapsedMs = 0;
+    render();
+    $('leadName').focus();
+  })
+  .catch(err => {
+    loaded = true; loadError = err && err.message ? err.message : String(err);
+    render();
+  });
+</script>
+</body>
+</html>
