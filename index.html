@@ -71,9 +71,10 @@ blockquote strong { display:block; font-size:13px; margin-bottom:3px; letter-spa
 .call.blocked { background:var(--rose); color:var(--red); cursor:default; padding-block:9px }
 .backup { min-height:44px; width:100%; margin-top:5px; background:white; border:1px solid #a8b6c9; border-radius:9px; font-size:13px }
 .results { flex:none; border-top:1px solid var(--border); padding:9px 12px calc(8px + env(safe-area-inset-bottom)) }
-.result-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px }
+.result-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; flex-wrap:wrap }
+.hint { flex:1 1 100%; text-align:left; max-width:none }
 .hint, .next { font-size:13px; color:var(--muted) }
-.hint { text-align:right; max-width:242px; line-height:1.15 }
+.hint { text-align:left; max-width:none; line-height:1.15; flex:1 1 100% }
 .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
 .result { min-height:48px; padding:3px 4px; line-height:1.12; font-size:13px; background:white; border:1px solid #a8b6c9; border-radius:9px }
 .result.good { color:#075c33; background:var(--mint); border-color:#79af92 }
@@ -86,11 +87,29 @@ blockquote strong { display:block; font-size:13px; margin-bottom:3px; letter-spa
 .result.dnc.holding::before { transform:scaleX(1); transition:transform 1s linear }
 .stage .result:disabled { color:#34435b; background:#e8edf5; border-color:#acb8ca; border-style:dashed }
 .stage .result.dnc:disabled { color:#793648; background:#f7ebee; border-color:#c49aa4 }
+.stage .result.selected,
+.stage .result.selected:disabled {
+  color:#fff; background:var(--navy); border-color:var(--navy); border-style:solid; font-weight:800;
+}
+.stage .result.selected.good,
+.stage .result.selected.good:disabled { color:#fff; background:var(--green); border-color:var(--green) }
+.stage .result.selected.dnc,
+.stage .result.selected.dnc:disabled { color:#fff; background:var(--red); border-color:var(--red) }
+.result.selected::after { content:" \2713"; }
+.saved-flag { color:var(--green); font-weight:800; font-size:13px; letter-spacing:.02em; white-space:nowrap }
+.saved-flag.error { color:var(--red) }
 .note-row { display:flex; gap:8px; margin-top:9px }
 .note-row input { min-width:0; flex:1; height:44px; padding:0 10px; border:1px solid #a8b6c9; border-radius:9px; font-size:16px }
 .note-row input::placeholder { color:var(--muted); opacity:1 }
-.skip { min-height:44px; padding:0 15px; border:0; border-radius:9px; background:#e8edf5; margin-left:auto }
-.next-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px }
+.skip { min-height:52px; padding:0 12px; border:0; border-radius:11px; background:#e8edf5 }
+.nav-row { display:flex; align-items:stretch; gap:8px; margin-top:8px }
+.nav-row .skip { margin-left:0; flex:0 0 auto }
+.nav, .next-btn { min-height:52px; min-width:64px; border:0; border-radius:11px; padding:0 14px; font-size:16px; font-weight:800 }
+.nav.back { background:white; color:var(--navy); border:1px solid #a8b6c9; flex:1 }
+.next-btn { background:var(--navy); color:white; flex:1.35 }
+.stage .next-btn:disabled { background:#c5ced9; color:#5a6a80 }
+.stage .nav.back:disabled { background:#e8edf5; color:#8a97a8; border-color:#c5ced9 }
+.next-row { margin-top:6px }
 .next strong { color:var(--ink); font-size:16px; font-weight:800 }
 .next-address { display:block }
 .feedback { position:absolute; left:12px; right:12px; bottom:calc(var(--action-height, 340px) + 4px); z-index:2; display:flex; align-items:center; justify-content:space-between; gap:10px; border-radius:10px; background:var(--navy); color:white; padding:5px 7px 5px 12px; font-size:13px; box-shadow:0 3px 12px #14223730 }
@@ -133,13 +152,13 @@ dialog .confirm { background:var(--navy); color:white; border-color:var(--navy) 
         <div class="call-status" id="callStatusWrap"><strong id="callStatus"></strong></div>
         <!-- Real tel: link. Only dials when the user taps it. -->
         <a class="call" id="callLink" href="#" rel="noopener" hidden><strong id="callLinkText"></strong><span class="chip" id="callChip"></span></a>
-        <button class="call" id="callBtn" type="button" data-action="back" hidden><strong id="callBtnText"></strong><span class="call-number" id="callBtnNum"></span></button>
+        <button class="call" id="callBtn" type="button" data-action="returned" hidden><strong id="callBtnText"></strong><span class="call-number" id="callBtnNum"></span></button>
         <div class="call blocked" id="blockedBox" hidden><strong>Do not call</strong><span>Number blocked</span></div>
         <button class="backup" data-action="backup" id="backupBtn" type="button" hidden></button>
       </div>
     </div>
     <section class="results" id="results" aria-label="Call results">
-      <div class="result-head"><h2 class="panel-title">Call result</h2><p class="hint" id="hint"></p></div>
+      <div class="result-head"><h2 class="panel-title">Call result</h2><p class="saved-flag" id="savedFlag" hidden>Saved</p><p class="hint" id="hint"></p></div>
       <div class="grid">
         <button class="result" data-result="Left VM">Left VM</button>
         <button class="result" data-result="Busy">Busy</button>
@@ -152,7 +171,12 @@ dialog .confirm { background:var(--navy); color:white; border-color:var(--navy) 
         <button class="result dnc" id="dncBtn" data-result="Do not call" aria-label="Do not call" aria-describedby="dnc-hint" aria-haspopup="dialog">Do not call<small id="dnc-hint">Hold to confirm</small></button>
       </div>
       <div class="note-row"><input type="text" id="note" maxlength="500" aria-label="Optional call note" placeholder="Add a note (optional)"></div>
-      <div class="next-row"><p class="next" id="next"></p><button class="skip" id="skipBtn" data-action="skip" type="button">Skip</button></div>
+      <div class="nav-row">
+        <button class="nav back" id="backBtn" data-action="prev" type="button" disabled>Back</button>
+        <button class="skip" id="skipBtn" data-action="skip" type="button">Skip</button>
+        <button class="nav next-btn" id="nextBtn" data-action="nextLead" type="button" disabled>Next</button>
+      </div>
+      <div class="next-row"><p class="next" id="next"></p></div>
     </section>
   </div>
   <div class="announcement" role="status" id="status"></div>
@@ -161,14 +185,14 @@ dialog .confirm { background:var(--navy); color:white; border-color:var(--navy) 
     <form method="dialog">
       <h2>Schedule callback</h2>
       <label>Callback date <input type="date" id="callbackDate" required></label>
-      <div class="dialog-actions"><button value="cancel" formnovalidate>Cancel</button><button class="confirm" value="save">Save &amp; next</button></div>
+      <div class="dialog-actions"><button value="cancel" formnovalidate>Cancel</button><button class="confirm" value="save">Save</button></div>
     </form>
   </dialog>
   <dialog id="dncDialog" aria-labelledby="dnc-title" aria-describedby="dnc-description">
     <form method="dialog">
       <h2 id="dnc-title">Do not call?</h2>
-      <p id="dnc-description">Block this contact’s numbers, including any backup, and advance to the next lead.</p>
-      <div class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button class="confirm" value="block">Block &amp; next</button></div>
+      <p id="dnc-description">Block this contact’s numbers, including any backup. You can tap Next when you are ready, or pick a different result if this was a mistake.</p>
+      <div class="dialog-actions"><button value="cancel" autofocus>Cancel</button><button class="confirm" value="block">Block</button></div>
     </form>
   </dialog>
   <dialog id="finishDialog" aria-label="Session ended">
@@ -258,10 +282,12 @@ let phase = 'ready';         // ready | live | returned
 let useBackup = false;
 let leftPage = false;        // page was hidden/blurred since the Call tap
 let paused = false, ended = false, busy = false, loaded = false, loadError = '';
-let last = null;             // last logged action (for Undo)
+let last = null;             // last logged action (for Undo toast)
 let undoTimer, holdTimer;
 let loggedCount = 0;
 let elapsedMs = 0, tickStart = Date.now();
+let savedResults = {};       // { [order]: { result, logRow, changes, callbackDate, note, phone, useBackup } }
+const STORE_KEY = 'phDialerDispo.v4';
 
 const digits = v => String(v || '').replace(/\D/g, '').slice(-10);
 const fmt = v => { const d = digits(v); return d.length === 10 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : String(v || ''); };
@@ -298,7 +324,8 @@ function render() {
   const lead = cur >= 0 ? leads[cur] : null;
   const complete = loaded && !lead;
   const p = lead ? plan(lead) : null;
-  const blocked = !!lead && !!p && !p.callable && p.blocked;
+  const rec = lead ? savedResults[lead.order] : null;
+  const blocked = !!lead && !!p && !p.callable && p.blocked && !(rec && rec.result === 'Do not call');
   const inactive = !lead || paused || ended || blocked;
   if (lead && p.callable) {
     if (useBackup && !p.backupOk) useBackup = false;
@@ -330,13 +357,17 @@ function render() {
   }
 
   $('callArea').hidden = !lead;
-  const status = blocked ? 'Do not call' : ended ? 'Session ended' : paused ? 'Session paused'
+  const dncSaved = !!(rec && rec.result === 'Do not call');
+  const showBlocked = blocked || !!(dncSaved && p && p.blocked);
+  const status = showBlocked ? (dncSaved ? 'Do not call · change the result to unlock' : 'Do not call')
+    : ended ? 'Session ended' : paused ? 'Session paused'
     : phase === 'live' ? '● On a call · tap when you are back'
-    : phase === 'returned' ? 'Call ended · Choose a result' : 'Ready to call';
+    : phase === 'returned' ? 'Call ended · Choose a result'
+    : rec ? 'Result saved · Ready to call again' : 'Ready to call';
   $('callStatus').textContent = status;
-  $('callStatusWrap').classList.toggle('ended', ended || blocked || phase === 'returned');
+  $('callStatusWrap').classList.toggle('ended', ended || showBlocked || phase === 'returned');
 
-  const canCall = !!lead && !inactive && !busy && phase === 'ready' && !!number;
+  const canCall = !!lead && !inactive && !busy && phase === 'ready' && !!number && !(p && p.blocked);
   const link = $('callLink');
   link.hidden = !canCall;
   if (canCall) {
@@ -349,13 +380,13 @@ function render() {
     link.removeAttribute('href');
   }
   const cb = $('callBtn');
-  cb.hidden = !lead || blocked || canCall;
+  cb.hidden = !lead || showBlocked || canCall;
   cb.className = 'call' + (phase === 'live' ? ' live' : phase === 'returned' ? ' returned' : '');
   cb.disabled = inactive || phase === 'returned' || busy;
   $('callBtnText').textContent = phase === 'live' ? 'I’m back · End call' : phase === 'returned' ? 'Call ended'
     : number ? 'Call ' + fmt(number) : '';
   $('callBtnNum').textContent = number && phase !== 'ready' ? fmt(number) : '';
-  $('blockedBox').hidden = !blocked;
+  $('blockedBox').hidden = !showBlocked;
 
   const showBackup = !!lead && p.callable && p.primaryOk && p.backupOk && !inactive && phase !== 'live';
   $('backupBtn').hidden = !showBackup;
@@ -367,20 +398,37 @@ function render() {
   $('pauseBtn').disabled = ended || !lead;
   $('endBtn').disabled = ended;
 
-  const locked = inactive || phase !== 'returned' || busy;
-  for (const b of document.querySelectorAll('.result')) b.disabled = locked;
-  $('skipBtn').disabled = inactive || busy;
-  $('note').disabled = inactive;
-  $('hint').textContent = !loaded ? '' : !lead ? 'Queue complete' : inactive ? status
-    : busy ? 'Saving…' : locked ? 'Results unlock after you return from the call' : 'After hang-up, tap a result to advance';
+  const canCorrect = !!rec && !paused && !ended && !busy && phase !== 'live';
+  const locked = (inactive || busy || phase === 'live' || (phase !== 'returned' && !rec));
+  for (const b of document.querySelectorAll('.result')) {
+    b.disabled = locked && !(canCorrect && b.dataset.result);
+    b.classList.toggle('selected', !!(rec && rec.result === b.dataset.result));
+  }
+  const canSkip = !!lead && !inactive && !busy && !rec;
+  $('skipBtn').disabled = !canSkip;
+  $('note').disabled = inactive || busy || phase === 'live';
+  const canNext = !!rec && !busy && !paused && !ended;
+  const canPrev = (complete ? leads.length > 0 : cur > 0) && !busy && !paused && !ended;
+  $('nextBtn').disabled = !canNext;
+  $('backBtn').disabled = !canPrev;
+  const flag = $('savedFlag');
+  if (busy) { flag.hidden = true; }
+  else if (rec && rec.result === 'Skip') { flag.hidden = false; flag.classList.remove('error'); flag.textContent = 'Skipped'; }
+  else if (rec) { flag.hidden = false; flag.classList.remove('error'); flag.textContent = 'Saved'; }
+  else { flag.hidden = true; flag.classList.remove('error'); flag.textContent = 'Saved'; }
+  $('hint').textContent = !loaded ? '' : !lead ? 'Queue complete. Tap Back to review a previous lead.' : inactive ? status
+    : busy ? 'Saving…' : phase === 'live' ? 'On a call · tap when you are back'
+    : rec ? 'Saved. Tap Next to continue, or pick a different result to correct it.'
+    : phase !== 'returned' ? 'Results unlock after you return from the call'
+    : 'Tap a result to save it, then tap Next.';
 
-  const ni = lead ? nextCallable(cur) : -1;
+  const ni = lead && (cur + 1) < leads.length ? cur + 1 : -1;
   const nx = $('next'); nx.textContent = '';
   if (ni >= 0) {
     const s = document.createElement('strong'); s.textContent = leads[ni].lead;
     const a = document.createElement('span'); a.className = 'next-address'; a.textContent = leads[ni].address;
     nx.append('Next up: ', s, a);
-  } else if (lead) nx.textContent = 'Last callable lead';
+  } else if (lead) nx.textContent = 'Last lead in the queue';
 
   $('app').style.setProperty('--action-height', ($('results').offsetHeight + $('callArea').offsetHeight) + 'px');
 }
@@ -408,34 +456,138 @@ function showToast(message, withUndo, isError) {
   }, withUndo ? 5000 : 4000);
 }
 
-/* ---------- submit result ---------- */
-function submit(result, date = '') {
+/* ---------- session memory (per-lead results) ---------- */
+function storeKey() {
+  const d = (leads[0] && leads[0].sessionDate) || '';
+  return STORE_KEY + ':' + d;
+}
+function loadSaved() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(storeKey()) || 'null');
+    const d = (leads[0] && leads[0].sessionDate) || '';
+    if (!raw || raw.sessionDate !== d || !raw.results) return { results: {}, cur: null };
+    return { results: raw.results, cur: Number.isInteger(raw.cur) ? raw.cur : null };
+  } catch (e) { return { results: {}, cur: null }; }
+}
+function persistSaved() {
+  try {
+    const d = (leads[0] && leads[0].sessionDate) || '';
+    localStorage.setItem(storeKey(), JSON.stringify({ sessionDate: d, cur: cur, results: savedResults }));
+  } catch (e) {}
+}
+function enterLead(idx, opts) {
+  opts = opts || {};
+  cur = idx;
+  const lead = cur >= 0 ? leads[cur] : null;
+  const rec = lead ? savedResults[lead.order] : null;
+  phase = 'ready';
+  leftPage = false;
+  if (rec) useBackup = !!rec.useBackup;
+  else if (lead) {
+    const p = plan(lead);
+    useBackup = !!p.defaultBackup;
+  } else useBackup = false;
+  $('note').value = rec && rec.note ? rec.note : '';
+  persistSaved();
+  render();
+  if (!opts.silent) $('leadName').focus();
+}
+function goNext() {
   if (busy || ended || paused || cur < 0) return;
   const lead = leads[cur];
+  if (!lead || !savedResults[lead.order]) return;
+  if (cur + 1 >= leads.length) enterLead(-1);
+  else enterLead(cur + 1);
+}
+function goPrev() {
+  if (busy || ended || paused) return;
+  if (cur < 0) {
+    if (leads.length) enterLead(leads.length - 1);
+    return;
+  }
+  if (cur <= 0) return;
+  enterLead(cur - 1);
+}
+
+/* ---------- submit result ---------- */
+function submit(result, date) {
+  date = date || '';
+  if (busy || ended || paused || cur < 0) return;
+  const lead = leads[cur];
+  const existing = savedResults[lead.order];
+  if (existing && existing.result === result && (result !== 'Call back' || existing.callbackDate === date)) {
+    showToast('Saved', false);
+    const flag = $('savedFlag');
+    flag.hidden = false; flag.classList.remove('error'); flag.textContent = 'Saved';
+    return;
+  }
   const dialed = useBackup ? lead.backupPhone : lead.phone;
-  const snapshot = { idx: cur, useBackup, phase, note: $('note').value };
+  if (result !== 'Skip' && !dialed) {
+    showToast('Not saved: no number to log for this lead.', false, true);
+    return;
+  }
+  const phone = dialed || lead.phone || lead.backupPhone;
+  const userNote = result === 'Skip' ? '' : $('note').value;
+  const snapshot = { idx: cur, useBackup, phase, note: userNote };
   clearFeedback();
   busy = true; render();
-  api.logResult({ order: lead.order, phone: dialed, result, callbackDate: date,
-    note: result === 'Skip' ? '' : $('note').value })
-    .then(res => {
-      busy = false;
-      res.changes.forEach(c => applyChange(c, 'to'));
-      loggedCount++;
-      last = { ...snapshot, logRow: res.logRow, changes: res.changes, dnc: result === 'Do not call' };
-      cur = nextCallable(snapshot.idx);
-      phase = 'ready'; useBackup = false; leftPage = false;
-      $('note').value = '';
-      render();
-      $('leadName').focus();
-      const msg = result === 'Skip' ? 'Lead skipped' : result === 'Do not call' ? 'Contact numbers blocked'
-        : date ? 'Callback set' : result + ' logged';
-      showToast(msg, true);
-    })
-    .catch(err => {
-      busy = false; render();
-      showToast('Not saved: ' + (err && err.message ? err.message : err), false, true);
-    });
+
+  const finishOk = (res, note, replaced) => {
+    (res.changes || []).forEach(c => applyChange(c, 'to'));
+    if (!replaced) loggedCount++;
+    const rec = {
+      result: result,
+      logRow: res.logRow,
+      changes: res.changes || [],
+      callbackDate: date || '',
+      note: note || '',
+      phone: phone,
+      useBackup: useBackup
+    };
+    savedResults[lead.order] = rec;
+    last = { ...snapshot, logRow: res.logRow, changes: rec.changes, dnc: result === 'Do not call', result: result };
+    phase = 'ready'; leftPage = false;
+    persistSaved();
+    busy = false;
+    if (result === 'Skip') {
+      const ni = snapshot.idx + 1 < leads.length ? snapshot.idx + 1 : -1;
+      enterLead(ni);
+      showToast('Lead skipped', false);
+      return;
+    }
+    render();
+    $('leadName').focus();
+    const flag = $('savedFlag');
+    flag.hidden = false; flag.classList.remove('error'); flag.textContent = 'Saved';
+    const msg = result === 'Do not call' ? 'Saved · Contact numbers blocked'
+      : date ? 'Saved · Callback set' : 'Saved';
+    showToast(msg, false);
+  };
+
+  const logNew = (note, replaced) => api.logResult({
+    order: lead.order, phone: phone, result: result, callbackDate: date, note: note
+  }).then(res => finishOk(res, note, replaced));
+
+  const run = () => {
+    if (!existing || !existing.logRow) return logNew(userNote, false);
+    return api.undoResult({ logRow: existing.logRow, changes: existing.changes || [] })
+      .then(() => {
+        (existing.changes || []).forEach(c => applyChange(c, 'from'));
+        return logNew(userNote, true);
+      })
+      .catch(() => {
+        const tag = 'correction of ' + existing.result;
+        const note = result === 'Skip' ? tag : (userNote ? userNote + ' · ' + tag : tag);
+        return logNew(note, false);
+      });
+  };
+
+  run().catch(err => {
+    busy = false; render();
+    const flag = $('savedFlag');
+    flag.hidden = false; flag.classList.add('error'); flag.textContent = 'Not saved';
+    showToast('Not saved: ' + (err && err.message ? err.message : err), false, true);
+  });
 }
 
 function undo() {
@@ -448,12 +600,14 @@ function undo() {
       busy = false;
       u.changes.forEach(c => applyChange(c, 'from'));
       loggedCount = Math.max(0, loggedCount - 1);
-      cur = u.idx; useBackup = u.useBackup; phase = u.phase; leftPage = false;
-      $('note').value = u.note;
+      const lead = leads[u.idx];
+      if (lead && savedResults[lead.order] && savedResults[lead.order].logRow === u.logRow) {
+        delete savedResults[lead.order];
+      }
+      enterLead(u.idx);
       last = null;
+      $('note').value = u.note;
       $('feedback').hidden = true;
-      render();
-      $('leadName').focus();
       announce('Last action undone');
     })
     .catch(err => {
@@ -533,7 +687,9 @@ document.addEventListener('click', e => {
     return;
   }
   switch (b.dataset.action) {
-    case 'back': markReturned(); break;
+    case 'returned': markReturned(); break;
+    case 'prev': goPrev(); break;
+    case 'nextLead': goNext(); break;
     case 'skip': submit('Skip'); break;
     case 'backup':
       cancelHold();
@@ -577,7 +733,15 @@ render();
 api.getQueue()
   .then(data => {
     leads = data.leads; numbers = data.numbers; loaded = true;
-    cur = nextCallable(-1);
+    const stored = loadSaved();
+    savedResults = stored.results || {};
+    loggedCount = Object.keys(savedResults).length;
+    const storedCur = stored.cur;
+    if (Number.isInteger(storedCur) && storedCur >= -1 && storedCur < leads.length) cur = storedCur;
+    else cur = nextCallable(-1);
+    const lead = cur >= 0 ? leads[cur] : null;
+    const rec = lead ? savedResults[lead.order] : null;
+    if (rec) { useBackup = !!rec.useBackup; $('note').value = rec.note || ''; }
     tickStart = Date.now(); elapsedMs = 0;
     render();
     $('leadName').focus();
