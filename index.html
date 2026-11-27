@@ -218,7 +218,36 @@ function createApiClient(fetchFn, execUrl) {
 }
 /* ===== API CLIENT END ===== */
 
+function repairQueueText(s) {
+  if (typeof s !== 'string' || !s) return s;
+  // Longest mojibake sequences first, then leftover â€, then real curly punctuation.
+  return s
+    .replace(/\u00E2\u20AC\u0153/g, '"')     // â€œ
+    .replace(/\u00E2\u20AC\u009D/g, '"')     // â€ + U+009D
+    .replace(/\u00E2\u20AC\u2122/g, "'")     // â€™
+    .replace(/\u00E2\u20AC\u02DC/g, "'")     // â€˜
+    .replace(/\u00E2\u20AC\u201D/g, '-')     // â€”
+    .replace(/\u00E2\u20AC\u201C/g, '-')     // â€“
+    .replace(/\u00E2\u20AC\u00A6/g, '...')   // â€¦
+    .replace(/\u00E2\u20AC/g, '"')           // bare leftover â€
+    .replace(/[\u201C\u201D\u201E\u201F\u00AB\u00BB]/g, '"')
+    .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+    .replace(/[\u2014\u2013\u2012\u2010\u2212]/g, '-');
+}
+function repairQueueData(v) {
+  if (typeof v === 'string') return repairQueueText(v);
+  if (Array.isArray(v)) return v.map(repairQueueData);
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const k of Object.keys(v)) out[k] = repairQueueData(v[k]);
+    return out;
+  }
+  return v;
+}
+
 const api = createApiClient((u, o) => fetch(u, o), EXEC_URL);
+const _getQueue = api.getQueue.bind(api);
+api.getQueue = () => _getQueue().then(repairQueueData);
 
 const $ = id => document.getElementById(id);
 const TZ = 'America/Chicago';
