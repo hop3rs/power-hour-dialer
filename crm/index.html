@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="../icon-180.png" />
+  <title>Nsyte CRM (TEST COPY)</title>
+  <style>
+    :root {
+      --bg:#0a0b0e; --sidebar:#0c0d11; --surface:#14161c; --surface-2:#1a1d25; --surface-3:#21242e;
+      --line:rgba(255,255,255,.055); --line-strong:rgba(255,255,255,.1);
+      --text:#f2f3f5; --muted:#8b8e99; --dim:#61646e;
+      --accent:#3ee08f; --accent-soft:rgba(62,224,143,.12); --accent-softer:rgba(62,224,143,.06);
+      --danger:#ff5d6c; --danger-soft:rgba(255,93,108,.12); --danger-line:rgba(255,93,108,.35);
+      --warn:#f0b429; --warn-soft:rgba(240,180,41,.12);
+      --info:#6ea8ff; --purple:#c08bff; --orange:#ff8a4c; --teal:#4ad4d0;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{background:var(--bg);color:var(--text);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    button,input,select,textarea{font:inherit;color:inherit}
+    button{cursor:pointer}
+    a{color:var(--accent)}
+    .app{display:flex;min-height:100vh;min-height:100dvh}
+    .sidebar{width:220px;background:var(--sidebar);border-right:1px solid var(--line);padding:16px 12px 80px;flex-shrink:0}
+    .brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
+    .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(180deg,#4af0a4,var(--accent));color:#062616;font-weight:700;display:grid;place-items:center}
+    .brand strong{display:block;font-size:14px}
+    .brand span{display:block;font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
+    .nav a,.nav button{display:flex;width:100%;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);text-decoration:none;text-align:left}
+    .nav a.active,.nav button.active{background:var(--accent-soft);color:var(--accent)}
+    .pill-test{margin:12px 8px;display:inline-flex;font-size:10px;font-weight:700;letter-spacing:.06em;color:#fdba74;border:1px solid rgba(253,186,116,.35);padding:2px 6px;border-radius:999px}
+    .main{flex:1;min-width:0;display:flex;flex-direction:column}
+    .topbar{height:52px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line)}
+    .topbar h1{font-size:16px;font-weight:600}
+    .topbar .sub{color:var(--muted);font-size:12px}
+    .spacer{flex:1}
+    .search{height:32px;min-width:160px;flex:0 1 240px;background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:0 10px;color:var(--text)}
+    .content{flex:1;padding:14px 18px 24px;overflow:auto}
+    .chip{height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--muted);font-size:12px;display:inline-flex;align-items:center;gap:6px}
+    .chip.on{background:var(--surface-2);color:var(--text)}
+    .chip .n{font-variant-numeric:tabular-nums;font-size:10px;color:var(--dim)}
+    .chip.on .n{color:var(--accent)}
+    .btn{height:32px;padding:0 12px;border:0;border-radius:8px;background:var(--surface-3);color:var(--text);font-weight:600}
+    .btn.primary{background:var(--accent);color:#062616}
+    .btn.danger{background:var(--danger-soft);color:var(--danger)}
+    .btn.sm{height:26px;padding:0 8px;font-size:11px}
+    .toggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+    .toggle button{border:0;background:transparent;color:var(--muted);padding:6px 10px}
+    .toggle button.on{background:var(--surface-2);color:var(--text)}
+    .views{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
+    .k{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-right:4px}
+    .band{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;margin:8px 0 6px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px;cursor:pointer;font-weight:600}
+    .band span{color:var(--muted);font-weight:500;font-size:12px}
+    table.list{width:100%;border-collapse:collapse}
+    table.list th{text-align:left;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding:6px 8px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+    table.list td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+    table.list tr{cursor:pointer}
+    table.list tr:hover{background:rgba(255,255,255,.03)}
+    .addr b{display:block;font-size:13px}
+    .addr i{font-style:normal;color:var(--dim);font-size:11px;margin-left:4px}
+    .late{color:var(--danger);font-weight:600}
+    .pill{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;font-size:10px;font-weight:700}
+    .pill.None{background:rgba(255,255,255,.06);color:var(--muted)}
+    .pill.Open{background:var(--warn-soft);color:var(--warn)}
+    .pill.Cited{background:rgba(255,138,76,.15);color:var(--orange)}
+    .pill.Lien{background:var(--danger-soft);color:var(--danger)}
+    .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+    .dot.QO{background:#3ee08f}.dot.FF{background:#6ea8ff}.dot.MT{background:#c08bff}
+    .footer{font-size:12px;color:var(--muted);margin-top:10px}
+    .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+    .grid5{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto;gap:10px}
+    .grid5 .wide{grid-column:2/4}
+    .sec-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .sec-h h3{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700}
+    .statchip{margin-left:auto;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.06);color:var(--muted)}
+    .kv{display:grid;grid-template-columns:96px 1fr;gap:6px 8px;font-size:12px}
+    .kv .kk{color:var(--dim)}
+    .gate-wrap{display:flex;gap:8px;align-items:stretch;margin:0 0 12px}
+    .gate-k{flex:0 0 52px;display:flex;align-items:center;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);line-height:1.2}
+    .gate{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;flex:1;margin:0}
+    .gitem{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:56px}
+    .gitem .gl{font-size:11px;line-height:1.3;color:var(--muted)}
+    .gitem .gs{font-size:11px;font-weight:600;margin-top:4px}
+    .gitem.done{border-color:rgba(62,224,143,.28);background:var(--accent-softer)}
+    .gitem.done .gs{color:var(--accent)}
+    .gitem.miss{border-color:var(--danger-line);background:var(--danger-soft)}
+    .gitem.miss .gs{color:var(--danger)}
+    .lock{margin-left:auto;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger-line)}
+    .lock.ok{background:var(--accent-soft);color:var(--accent);border-color:rgba(62,224,143,.28)}
+    .finds{border:1px dashed var(--line-strong);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+    .empty{border:1px dashed var(--line-strong);border-radius:8px;padding:8px;color:var(--muted);font-size:12px}
+    .lanes{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:10px;align-items:stretch;height:calc(100dvh - 150px);min-height:320px}
+    .lane{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+    .lane h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 6px 8px;flex-shrink:0}
+    .lane-cards{overflow-y:auto;flex:1;min-height:0;padding-right:2px}
+    .card{background:var(--surface);border:1px solid var(--line-strong);border-radius:9px;padding:8px;margin:0 0 8px}
+    .card.overdue{border-color:var(--danger-line)}
+    .card .next{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+    .deals-lane{overflow:hidden}
+    .deals-lane .sublanes{flex:1;min-height:0;align-items:stretch}
+    .sublanes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    table.list td.na{white-space:normal;line-height:1.3;max-width:340px}
+    .form-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .add-box{margin-top:8px}
+    .add-box summary{cursor:pointer;color:var(--muted);font-size:12px;font-weight:600}
+    .form-row input,.form-row select,textarea{background:var(--bg);border:1px solid var(--line-strong);border-radius:6px;padding:6px 8px}
+    textarea{width:100%;min-height:80px}
+    .toast{position:fixed;bottom:16px;right:16px;background:var(--surface-3);border:1px solid var(--line-strong);padding:8px 12px;border-radius:8px;display:none;z-index:40}
+    .bottom-nav{display:none}
+    .sticky-bar{position:fixed;left:220px;right:0;bottom:0;z-index:25;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:rgba(10,11,14,.94);border-top:1px solid var(--line-strong)}
+    .view-property .content{padding-bottom:88px}
+    .ov-sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+    .ov-sheet[hidden]{display:none}
+    .ov-card{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+    .ov-card h2{font-size:16px;margin-bottom:8px}
+    .ov-warn{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger-line);border-radius:8px;padding:8px 10px;margin-bottom:10px;font-weight:600}
+    .ov-badge{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:4px;font-size:10px;font-weight:700;background:var(--warn-soft);color:var(--warn);margin-left:6px}
+    .today-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+    .today-row .act{grid-column:1;font-size:12px}
+    .today-row .go{grid-column:2;grid-row:1/span 2;align-self:center}
+    .shortcuts{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+    .hide-search .search{display:none}
+    .mono{font-variant-numeric:tabular-nums}
+    .money.neg{color:var(--danger)}
+    @media (max-width:800px){
+      .sidebar{display:none}
+      .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--sidebar);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:30;justify-content:space-around}
+      .bottom-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:600}
+      .bottom-nav button.active{color:var(--accent)}
+      .content{padding:10px 10px calc(96px + env(safe-area-inset-bottom))}
+      .sticky-bar{left:0;bottom:calc(46px + env(safe-area-inset-bottom));padding:10px}
+      .view-property .content{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+      .grid5,.lanes,.sublanes{grid-template-columns:1fr}
+      .grid5 .wide{grid-column:auto}
+      .lanes{height:auto;min-height:0}
+      .lane,.deals-lane{overflow:visible}
+      .lane-cards{overflow:visible}
+      .gate-wrap{display:block}
+      .gate-k{margin-bottom:6px;flex:none}
+      .gate{grid-template-columns:1fr 1fr}
+      .gitem{min-height:0}
+      .topbar{padding:0 10px;flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:8px}
+      table.list thead{display:none}
+      table.list, table.list tbody{display:block;width:100%}
+      table.list tr{display:grid;grid-template-columns:1fr auto auto;gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
+      table.list td{display:block;border:0;padding:0;white-space:normal;max-width:none}
+      table.list td:nth-child(1){grid-column:1;grid-row:1}
+      table.list td:nth-child(2){grid-column:2;grid-row:1}
+      table.list td:nth-child(3){grid-column:3;grid-row:1}
+      table.list td:nth-child(4){grid-column:1;grid-row:2}
+      table.list td:nth-child(5){grid-column:2;grid-row:2;font-size:11px;color:var(--muted)}
+      table.list td:nth-child(6){grid-column:3;grid-row:2;font-size:11px;color:var(--muted)}
+      table.list td:nth-child(7){grid-column:1/-1;grid-row:3;font-size:12px}
+      /* Source report tables keep a compact stacked key/value look via the same 7+ col rule:
+         extra cells simply continue wrapping. Reset source/intake tables by class? handled below. */
+      table.list.report thead{display:table-header-group}
+      table.list.report, table.list.report tbody, table.list.report tr{display:revert}
+      table.list.report td, table.list.report th{display:table-cell;padding:6px 8px;white-space:normal;word-break:break-word}
+      .table-scroll{overflow-x:auto;max-width:100%;margin:0 0 8px}
+      .table-scroll table.list.report td, .table-scroll table.list.report th{white-space:nowrap;word-break:normal}
+      .kv{grid-template-columns:76px 1fr;min-width:0}
+      .panel,.grid5,.grid5 > *{min-width:0;max-width:100%}
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">N</div><div><strong>Nsyte</strong><span>Investor CRM</span></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="pill-test">TEST COPY</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <h1 id="title">All Properties</h1>
+      <span class="sub" id="subtitle"></span>
+      <div class="spacer"></div>
+      <input class="search" id="search" placeholder="Search properties" />
+    </header>
+    <div class="content" id="content"></div>
+  </main>
+</div>
+<nav class="bottom-nav" id="bnav"></nav>
+<div class="toast" id="toast"></div>
+<div class="ov-sheet" id="ovSheet" hidden>
+  <div class="ov-card">
+    <h2>Override and continue</h2>
+    <p>Rules are defaults, not locks. Your override is logged first, then the action runs.</p>
+    <div class="ov-warn" id="ovWarn" hidden></div>
+    <div id="ovRules" style="margin:10px 0"></div>
+    <div class="chips" id="ovChips"></div>
+    <div class="form-row"><input id="ovTyped" placeholder="Why are you overriding? (required)" style="flex:1"></div>
+    <div class="form-row">
+      <button class="btn" id="ovCancel">Cancel</button>
+      <button class="btn primary" id="ovGo">Override and continue</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== boot ===== */
+var PREVIEW = false;
+var API_KEY = '';
+var EXEC_URL = 'https://script.google.com/macros/s/AKfycbx0DZg96AGqdTtOnx9rSdc4d2J-iWnkUbz5bmY9uzHpam7qtLfdy9FZB8gy3D0fJizn/exec';
+var DIALER_URL = 'https://hop3rs.github.io/power-hour-dialer/';
+try {
+  var _hk = '';
+  var _route = '';
+  var _hash = location.hash || '';
+  if (_hash.indexOf('#k=') === 0) {
+    var _rest = _hash.slice(3);
+    var _cut = _rest.search(/[#&]/);
+    if (_cut < 0) {
+      _hk = _rest;
+    } else {
+      _hk = _rest.slice(0, _cut);
+      var _tail = _rest.slice(_cut);
+      if (_tail.charAt(0) === '&') _tail = '#' + _tail.slice(1);
+      if (_tail.indexOf('#') !== 0) _tail = '#' + _tail;
+      if (_tail.indexOf('#/') !== 0 && _tail.length > 1) _tail = '#/' + _tail.replace(/^#/, '');
+      _route = _tail;
+    }
+    try { _hk = decodeURIComponent(_hk); } catch (e2) {}
+  }
+  if (_hk) API_KEY = _hk;
+  if (!API_KEY) {
+    try { API_KEY = localStorage.getItem('CRM_API_KEY') || ''; } catch (e3) {}
+  }
+  if (API_KEY) {
+    try { localStorage.setItem('CRM_API_KEY', API_KEY); } catch (e4) {}
+  }
+  if (_hash.indexOf('#k=') === 0) {
+    history.replaceState(null, '', location.pathname + (_route || ''));
+  }
+} catch (e) {}
+</script>
+<script>
+var state = {
+  view: 'properties',
+  propertyId: null,
+  groupBy: 'parish',
+  codes: [],
+  lanes: [],
+  q: '',
+  collapsed: {},
+  list: null,
+  prop: null,
+  intake: null,
+  board: null,
+  sources: null,
+  filtersForBack: null,
+  dumpId: '',
+  lastReasons: []
+};
+
+try { state.lastReasons = JSON.parse(localStorage.getItem('CRM_OVERRIDE_REASONS')||'[]'); } catch(e){ state.lastReasons=[]; }
+
+var NAV = [
+  ['properties','All Properties'],
+  ['today','Today'],
+  ['board','Board'],
+  ['intake','Intake'],
+  ['sources','Sources'],
+  ['overrides','Overrides']
+];
+
+function h(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(function(){ t.style.display='none'; }, 2800); }
+function money(n){ if(n==null||n==='') return '\u2014'; var x=Number(String(n).replace(/[$,]/g,'')); if(!isFinite(x)) return '\u2014'; var k=Math.abs(x)>=1000? (x/1000).toFixed(Math.abs(x)>=10000?0:1)+'k': String(Math.round(x)); return (x<0?'-':'')+'$'+k.replace('-',''); }
+
+function deviceLabel(){
+  var ua=navigator.userAgent||'';
+  if(/iPhone|iPad/.test(ua)) return 'iPhone';
+  if(/Android/.test(ua)) return 'Android';
+  return 'desktop';
+}
+function rememberReason(reason){
+  reason=String(reason||'').trim();
+  if(reason.length<8) return;
+  state.lastReasons=([reason].concat(state.lastReasons.filter(function(r){return r!==reason;}))).slice(0,3);
+  try{ localStorage.setItem('CRM_OVERRIDE_REASONS', JSON.stringify(state.lastReasons)); }catch(e){}
+}
+function askOverride(violations, opts){
+  opts=opts||{};
+  return new Promise(function(resolve, reject){
+    var sheet=document.getElementById('ovSheet');
+    var rules=document.getElementById('ovRules');
+    var warn=document.getElementById('ovWarn');
+    var chips=document.getElementById('ovChips');
+    var input=document.getElementById('ovTyped');
+    rules.innerHTML=(violations||[]).map(function(v){ return '<div class="empty" style="margin-bottom:6px"><b>'+h(v.rule)+'</b> \u2014 '+h(v.detail||'')+'</div>'; }).join('')||'<div class="empty">No rule messages.</div>';
+    var dnc=(violations||[]).some(function(v){ return v.rule==='NUMBER_DNC_OR_BAD'; }) || opts.dnc;
+    warn.hidden=!dnc;
+    warn.textContent=dnc?'This number is marked DNC or bad. Type a reason \u2014 a chip is not enough \u2014 then continue.':'';
+    chips.innerHTML='';
+    if(!dnc){
+      (state.lastReasons||[]).forEach(function(r){
+        var b=document.createElement('button'); b.className='chip'; b.type='button'; b.textContent=r;
+        b.onclick=function(){ input.value=r; };
+        chips.appendChild(b);
+      });
+    }
+    input.value='';
+    sheet.hidden=false;
+    function close(){ sheet.hidden=true; document.getElementById('ovGo').onclick=null; document.getElementById('ovCancel').onclick=null; }
+    document.getElementById('ovCancel').onclick=function(){ close(); reject(new Error('Override cancelled')); };
+    document.getElementById('ovGo').onclick=function(){
+      var reason=input.value.trim();
+      if(reason.length<8){ toast('Type a reason of at least 8 characters.'); return; }
+      if(dnc && !reason){ toast('Type a reason for the DNC or bad number.'); return; }
+      rememberReason(reason);
+      close();
+      resolve({ reason:reason, typedReason:reason, device:deviceLabel() });
+    };
+  });
+}
+function parseApiPayload(t, status){
+  var j; try{ j=JSON.parse(t); }catch(e){ throw new Error('Unexpected response'); }
+  if(status && status>=400) throw new Error('HTTP '+status);
+  if(!j.ok) throw new Error(j.error||'Error');
+  return j.data;
+}
+function handleNeedsOverride(action, payload, data){
+  if(!data || !data.needsOverride) return Promise.resolve(data);
+  return askOverride(data.violations||[]).then(function(ov){
+    payload.override=ov;
+    return api(action, payload, { skipOverrideSheet:true });
+  });
+}
+function api(action, payload, opts){
+  opts=opts||{};
+  payload=payload||{};
+  if(!payload.device) payload.device=deviceLabel();
+  var run;
+  if (PREVIEW) run = previewApi(action, payload);
+  else {
+    // POST a text/plain JSON body so the key and payload never appear in the URL.
+    var body={ api:action, k:API_KEY, payload:payload, device:payload.device };
+    run = fetch(EXEC_URL, { method:'POST', credentials:'omit', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body) })
+      .then(function(r){ return r.text().then(function(t){ return parseApiPayload(t, r.status); }); });
+  }
+  return Promise.resolve(run).then(function(data){
+    if(opts.skipOverrideSheet) return data;
+    return handleNeedsOverride(action, payload, data);
+  });
+}
+
+var migratedOnce=false;
+function maybeMigrate(){
+  if(PREVIEW || migratedOnce) return Promise.resolve();
+  migratedOnce=true;
+  return api('crmMigrateTabs', {}).catch(function(){ migratedOnce=false; });
+}
+
+function renderNav(){
+  function btns(id){
+    return NAV.map(function(n){ return '<button class="'+(state.view===n[0]?'active':'')+'" data-go="'+n[0]+'">'+n[1]+'</button>'; }).join('');
+  }
+  document.getElementById('nav').innerHTML = NAV.map(function(n){ return '<button class="'+(state.view===n[0]?'active':'')+'" data-go="'+n[0]+'">'+n[1]+'</button>'; }).join('') +
+    '<button data-go="dialer">Power Hour</button>';
+  document.getElementById('bnav').innerHTML = btns('b');
+}
+
+function go(view, id){
+  if(view==='dialer'){ window.open(DIALER_URL || EXEC_URL || '#', '_blank'); return; }
+  state.view=view;
+  if(id) state.propertyId=id;
+  if(view!=='property') state.propertyId=null;
+  location.hash = view==='property' ? '#/property/'+state.propertyId : '#/'+view;
+  draw();
+}
+
+document.addEventListener('click', function(e){
+  var g = e.target.closest('[data-go]');
+  if(g){ e.preventDefault(); go(g.getAttribute('data-go'), g.getAttribute('data-id')); }
+  var p = e.target.closest('[data-open]');
+  if(p){ state.filtersForBack = {groupBy:state.groupBy,codes:state.codes.slice(),lanes:state.lanes.slice(),q:state.q}; go('property', p.getAttribute('data-open')); }
+});
+
+function draw(){
+  renderNav();
+  var titles = {properties:'All Properties', today:'Today', board:'Board', intake:'Intake', sources:'Lead Sources', property:'Property', overrides:'Override log'};
+  document.getElementById('title').textContent = titles[state.view]||'CRM';
+  document.body.classList.toggle('hide-search', state.view==='property' || state.view==='overrides' || state.view==='intake');
+  document.body.classList.toggle('view-property', state.view==='property');
+  var fn = {properties:viewProperties, today:viewToday, board:viewBoard, intake:viewIntake, sources:viewSources, property:viewProperty, overrides:viewOverrides}[state.view];
+  Promise.resolve(maybeMigrate()).then(function(){ return fn && fn(); }).catch(function(err){ document.getElementById('content').innerHTML = '<p class="empty">'+h(err.message)+' <button class="btn sm" id="retry">Retry</button></p>'; var b=document.getElementById('retry'); if(b) b.onclick=function(){ draw(); }; });
+}
+
+function viewProperties(){
+  return api('crmListProperties', { groupBy: state.groupBy, codes: state.codes, lanes: state.lanes, q: state.q }).then(function(data){
+    state.list = data;
+    document.getElementById('subtitle').textContent = data.shown+' of '+data.total;
+    var chips = data.chipsFiltered || data.chips;
+    var html = '';
+    html += '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">';
+    html += '<div class="toggle"><button class="'+(state.groupBy==='parish'?'on':'')+'" id="gParish">Parish</button><button class="'+(state.groupBy==='source'?'on':'')+'" id="gSource">Source</button></div>';
+    html += '<div class="spacer"></div><button class="btn sm" type="button" disabled>+ Add</button></div>';
+    html += '<div class="views" id="views">';
+    (data.views||[]).forEach(function(v){ if(String(v.Name).indexOf('(removed)')===0) return; html += '<button class="chip" data-view="'+h(v.ViewID)+'">'+h(v.Name)+'</button>'; });
+    html += '<button class="chip" id="saveView">+ Save current</button></div>';
+    html += '<div class="chips"><span class="k">Code enf</span> <a href="#" id="clearChips" style="color:var(--dim);font-size:11px;margin-right:6px">clear</a>';
+    ['None','Open','Cited','Lien'].forEach(function(c){
+      var on = state.codes.indexOf(c)>=0;
+      html += '<button class="chip '+(on?'on':'')+'" data-code="'+c+'">'+c+' <span class="n">'+(chips.codes[c]||0)+'</span></button>';
+    });
+    html += '</div>';
+    html += '<div class="chips"><span class="k">Lane</span>';
+    [['Quick','Quick'],['Flip','Flip'],['Messy title','Messy title']].forEach(function(c){
+      var on = state.lanes.indexOf(c[0])>=0;
+      html += '<button class="chip '+(on?'on':'')+'" data-lane="'+c[0]+'">'+c[1]+' <span class="n">'+(chips.lanes[c[0]]||0)+'</span></button>';
+    });
+    html += '</div>';
+    (data.groups||[]).forEach(function(g){
+      var collapsed = !!state.collapsed[g.key];
+      html += '<div class="band" data-band="'+h(g.key)+'">'+(collapsed?'\u25b6 ':'\u25bc ')+h(g.key)+' \u00b7 '+g.count+' properties';
+      html += '<span>'+(g.citedLien?g.citedLien+' cited/lien \u00b7 ':'')+'Value '+money(g.ask)+' \u00b7 Spread '+money(g.profit)+' \u00b7 '+g.overdue+' overdue</span></div>';
+      if(!collapsed){
+        html += '<table class="list"><thead><tr><th>Property</th><th>Lane</th><th>'+(state.groupBy==='source'?'Parish':'Source')+'</th><th>Code enf</th><th>Stage</th><th>Value \u2192 Spread</th><th>Next action</th></tr></thead><tbody>';
+        g.rows.forEach(function(r){
+          var late = r._overdue ? ' late' : '';
+          html += '<tr data-open="'+h(r.PropertyID)+'">';
+          html += '<td class="addr"><b>'+h(r.Address)+' <i>'+h(r._parishAbbr)+'</i></b>'+(r._overridden||r.GateOverrideReason?'<span class="ov-badge">Overridden</span>':'')+'</td>';
+          html += '<td><span class="dot '+h(r._laneTag)+'"></span>'+h(r._laneTag)+'</td>';
+          html += '<td>'+h(state.groupBy==='source'? r.Parish : r._sourceShort)+'</td>';
+          html += '<td><span class="pill '+h(r._code)+'" title="'+h(r.CodeEnfDetail||r._code)+'">'+h(r._code)+'</span></td>';
+          html += '<td>'+h(r.Stage)+'</td>';
+          html += '<td class="mono'+(r._profit!=null&&r._profit<0?' money neg':'')+'">'+money(r._ask)+' \u2192 '+money(r._profit)+'</td>';
+          html += '<td class="na '+late+'">'+h(r['Next Action Date']||'')+' \u00b7 '+h(r['Next Action']||'')+'</td>';
+          html += '</tr>';
+        });
+        html += '</tbody></table>';
+      }
+    });
+    html += '<div class="footer">Showing '+data.shown+' of '+data.total+' \u00b7 TEST COPY only</div>';
+    document.getElementById('content').innerHTML = html;
+    document.getElementById('gParish').onclick=function(){ state.groupBy='parish'; draw(); };
+    document.getElementById('gSource').onclick=function(){ state.groupBy='source'; draw(); };
+    document.getElementById('clearChips').onclick=function(e){ e.preventDefault(); state.codes=[]; state.lanes=[]; draw(); };
+    document.querySelectorAll('[data-code]').forEach(function(b){ b.onclick=function(){ var c=b.getAttribute('data-code'); var i=state.codes.indexOf(c); if(i>=0) state.codes.splice(i,1); else state.codes.push(c); draw(); }; });
+    document.querySelectorAll('[data-lane]').forEach(function(b){ b.onclick=function(){ var c=b.getAttribute('data-lane'); var i=state.lanes.indexOf(c); if(i>=0) state.lanes.splice(i,1); else state.lanes.push(c); draw(); }; });
+    document.querySelectorAll('[data-band]').forEach(function(b){ b.onclick=function(){ var k=b.getAttribute('data-band'); state.collapsed[k]=!state.collapsed[k]; draw(); }; });
+    document.querySelectorAll('[data-view]').forEach(function(b){ b.onclick=function(){
+      var v=(data.views||[]).filter(function(x){return x.ViewID===b.getAttribute('data-view');})[0];
+      if(!v) return;
+      var chips={}; try{ chips=JSON.parse(v.ChipsJSON||'{}'); }catch(e){}
+      state.groupBy=v.GroupBy||'parish'; state.codes=chips.codes||[]; state.lanes=chips.lanes||[]; state.q=chips.q||'';
+      document.getElementById('search').value=state.q; draw();
+    }; });
+    var sv=document.getElementById('saveView');
+    if(sv) sv.onclick=function(){ var name=prompt('Name this view'); if(!name) return; api('crmSaveView',{name:name,groupBy:state.groupBy,codes:state.codes,lanes:state.lanes,q:state.q}).then(function(){ toast('View saved'); draw(); }).catch(function(e){ toast(e.message); }); };
+  });
+}
+
+function viewProperty(){
+  return api('crmGetProperty', { propertyId: state.propertyId }).then(function(data){
+    state.prop=data;
+    var p=data.property, g=data.gate;
+    document.getElementById('title').textContent = p.Address;
+    document.getElementById('subtitle').textContent = (p.Parish||'')+' \u00b7 '+(p._sourceKey||p['Lead Source']||'');
+    var html='';
+    html += '<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">';
+    html += '<button class="btn sm" data-go="properties">\u2190 All Properties</button>';
+    html += '<span class="pill '+h(p._code)+'">'+h(p._code)+'</span>';
+    html += '<span class="dot '+h(p._laneTag)+'"></span>'+h(p._lane);
+    if(g.pass) html += '<span class="lock ok">'+(g.overridden?'Override \u00b7 Ready':'Ready to call')+'</span>';
+    else html += '<span class="lock">Not ready to call \u00b7 '+g.done+'/7</span>';
+    html += '</div>';
+    html += '<div class="shortcuts"><a href="#title-sec">Title</a><a href="#players-sec">Players</a><a href="#leverage-sec">Leverage</a><a href="#control-sec">Control</a><a href="#profit-sec">Profit</a></div>';
+    html += '<div class="gate-wrap"><div class="gate-k">Ready to<br>Call</div><div class="gate">';
+    (g.items||[]).forEach(function(it,i){
+      html += '<div class="gitem '+(it.done?'done':'miss')+'"><div class="gl">'+(i+1)+'. '+h(it.label)+'</div><div class="gs">'+(it.done?'Done':'Missing')+'</div></div>';
+    });
+    html += '</div></div>';
+    var proposed=(data.findings||[]).filter(function(f){ return f.Status==='Proposed'; });
+    html += '<div class="finds"><strong>Findings to review</strong><div style="color:var(--muted);font-size:11px;margin-top:4px">Accept records the review and stamps a property field when the finding names one.</div>';
+    if(!proposed.length) html += '<div class="empty" style="margin-top:6px">No pending bot findings. Accepted findings already stamp the field and stay in the log.</div>';
+    proposed.forEach(function(f){
+      html += '<div style="margin-top:8px"><div style="color:var(--muted);font-size:11px">'+h(f.Source)+' \u00b7 '+h(f.Area)+' \u00b7 '+h(f.Timestamp)+'</div><div>'+h(f.Finding)+'</div>';
+      html += '<div class="form-row"><button class="btn sm primary" data-acc="'+h(f.LogID)+'">Accept</button><button class="btn sm" data-rej="'+h(f.LogID)+'">Reject</button></div></div>';
+    });
+    html += '</div>';
+    function sec(title, status, body, extraClass){ var id=title.toLowerCase()+'-sec'; return '<section class="panel '+(extraClass||'')+'" id="'+id+'"><div class="sec-h"><h3>'+title+'</h3><span class="statchip">'+h(status||'')+'</span></div>'+body+'</section>'; }
+    html += '<div class="grid5">';
+    html += sec('Title', p.Title_Status||'In progress',
+      '<div class="kv"><div class="kk">Owner of record</div><div>'+h(p['Owner(s) of record']||'Not yet researched. Confirm the assessor owner.')+'</div>'+
+      '<div class="kk">Verdict</div><div>'+h(p['Title Verdict']||'Not set. A late tax bill or a death is not automatically a defect.')+'</div>'+
+      '<div class="kk">Tax bill</div><div>'+h(p['Tax Bill #']||'\u2014')+' \u00b7 owed '+h(p['Taxes Owed']||'\u2014')+'</div></div>'+
+      lienTable(data.liens)+
+      addForm('lien'));
+    html += sec('Players', p.Players_Status||'',
+      playerList(data.interests, data.contacts)+addForm('interest')+
+      '<div class="empty" style="margin-top:8px">Skip-trace numbers stay hidden until you say so on that lead. Do not contact lienholders.</div>');
+    html += sec('Leverage', p.Leverage_Status||'',
+      '<div class="kv"><div class="kk">Clock</div><div>'+h((p['Deadline Type']||'')+' '+(p['Deadline Date']||'No deadline on file'))+'</div>'+
+      '<div class="kk">Summary</div><div>'+h(p['Leverage Summary']||'Write the pressure points once title and players are clearer.')+'</div>'+
+      '<div class="kk">Call reason</div><div>'+h(p['Call Reason']||p.CallReason||'')+'</div></div>'+
+      '<div class="form-row"><input id="callReason" placeholder="One-line reason for the call" style="flex:1" value="'+h(p['Call Reason']||'')+'"><button class="btn sm primary" id="saveReason">Save reason</button></div>');
+    html += sec('Control', p.Stage||'',
+      '<div class="kv"><div class="kk">Stage</div><div>'+h(p.Stage)+'</div>'+
+      '<div class="kk">Next action</div><div>'+h(p['Next Action']||'')+' \u00b7 '+h(p['Next Action Date']||'')+'</div></div>'+
+      '<div class="form-row"><input id="naText" placeholder="Next action" style="flex:1" value="'+h(p['Next Action']||'')+'">'+
+      '<input id="naDate" type="date" value="'+h((p['Next Action Date']||'').slice(0,10))+'">'+
+      '<select id="naStage"><option>Researching</option><option>Contacted</option><option>Negotiating</option><option>Offer Made</option><option>Under Contract</option><option>On Hold</option></select>'+
+      '<button class="btn sm primary" id="saveStage">Set stage</button></div>'+
+      '<p class="empty" style="margin-top:8px">A stage change needs a next action and a date by default. The gate is the default; an override is logged; Push to dialer can send any lead.</p>');
+    html += sec('Profit', p.Profit_Status||'Partial',
+      '<div class="kv"><div class="kk">As-is</div><div>'+h(p['As-Is Value']||'Needs appraisal')+'</div>'+
+      '<div class="kk">ARV</div><div>'+h(p.ARV||'Needs appraisal')+'</div>'+
+      '<div class="kk">Exit</div><div>'+h(p['Exit Strategy']||'Not chosen yet')+'</div></div>', 'wide');
+    html += '</div>';
+    html += '<div class="sticky-bar">';
+    html += '<button class="btn primary" id="pushDialer">Push to dialer</button>';
+    html += '<button class="btn" id="override">Log gate override</button>';
+    html += '<button class="btn danger" id="removeDialer">Remove from dialer</button>';
+    if(g.overridden||p.GateOverrideReason) html += '<span class="ov-badge">Overridden: READY_GATE</span>';
+    html += '</div>';
+    document.getElementById('content').innerHTML=html;
+    if(location.hash.indexOf('override')>=0){ setTimeout(function(){ document.getElementById('override').click(); }, 200); }
+    document.getElementById('saveReason').onclick=function(){ api('crmSaveFields',{propertyId:p.PropertyID,fields:{'Call Reason':document.getElementById('callReason').value, CallReasonWritten: document.getElementById('callReason').value?'Y':''}}).then(function(){ toast('Reason saved'); viewProperty(); }); };
+    document.getElementById('saveStage').onclick=function(){
+      api('crmChangeStage',{propertyId:p.PropertyID, stage:document.getElementById('naStage').value, nextAction:document.getElementById('naText').value, nextActionDate:document.getElementById('naDate').value})
+        .then(function(d){ if(d&&d.needsOverride) return; toast('Stage updated'); viewProperty(); }).catch(function(e){ toast(e.message); });
+    };
+    document.getElementById('override').onclick=function(){
+      api('crmGateOverride',{propertyId:p.PropertyID})
+        .then(function(){ toast('Override logged'); viewProperty(); }).catch(function(e){ toast(e.message); });
+    };
+    document.getElementById('pushDialer').onclick=function(){
+      api('crmPushToDialer',{propertyId:p.PropertyID})
+        .then(function(d){ toast(d&&d.existing ? 'Already in today\'s dialer (order '+d.order+')' : 'Pushed to dialer'+(d&&d.order?(' \u00b7 order '+d.order):'')+(d&&d.last4?(' \u00b7 \u2026'+d.last4):'')); }).catch(function(e){ toast(e.message); });
+    };
+    document.getElementById('removeDialer').onclick=function(){
+      api('crmRemoveFromDialer',{propertyId:p.PropertyID})
+        .then(function(d){ toast('Removed from dialer ('+(d.cleared||0)+')'); }).catch(function(e){ toast(e.message); });
+    };
+    document.querySelectorAll('[data-acc],[data-rej]').forEach(function(b){
+      b.onclick=function(){ api('crmReviewFinding',{logId:b.getAttribute('data-acc')||b.getAttribute('data-rej'), status:b.getAttribute('data-acc')?'Accepted':'Rejected'}).then(function(){ viewProperty(); }); };
+    });
+    var ai=document.getElementById('addInterest');
+    if(ai) ai.onclick=function(){ api('crmAddInterest',{propertyId:p.PropertyID, person:document.getElementById('inPerson').value, role:document.getElementById('inRole').value, status:document.getElementById('inStatus').value, share:document.getElementById('inShare').value}).then(function(){ viewProperty(); }); };
+    var al=document.getElementById('addLien');
+    if(al) al.onclick=function(){ api('crmAddLien',{propertyId:p.PropertyID, type:document.getElementById('lnType').value, holder:document.getElementById('lnHolder').value, amount:document.getElementById('lnAmt').value, asOfDate:document.getElementById('lnAsOf').value}).then(function(){ viewProperty(); }); };
+  });
+}
+
+function lienTable(liens){
+  if(!liens||!liens.length) return '<div class="empty" style="margin:8px 0">No liens recorded yet. Add what the Abstractor or tax lookup found.</div>';
+  var htm='<table class="list report" style="margin-top:8px"><thead><tr><th>Type</th><th>Amount</th><th>As of</th></tr></thead><tbody>';
+  liens.forEach(function(l){ htm += '<tr><td>'+h(l.Type)+'<div style="color:var(--dim);font-size:11px">'+h(l.Holder||'')+' \u00b7 '+h(l.Notes||'')+'</div></td><td class="mono">'+h(l.Amount)+'</td><td>'+h(l.AsOfDate)+'</td></tr>'; });
+  return htm+'</tbody></table>';
+}
+function playerList(interests, contacts){
+  if((!interests||!interests.length)&&(!contacts||!contacts.length)) return '<div class="empty">No players yet. Name every interest holder before calling.</div>';
+  var htm='';
+  (interests||[]).forEach(function(i){ htm += '<div style="margin:0 0 8px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px"><b>'+h(i.Person)+'</b><div style="color:var(--muted);font-size:12px">'+h(i.Role||'')+(i.Share?' \u00b7 share '+h(i.Share):'')+' \u00b7 '+h(i.Status||'')+(i.ContactAllowed==='Yes'?'':' \u00b7 no outreach')+'</div></div>'; });
+  (contacts||[]).forEach(function(c){ if(c._hiddenPendingApproval) { htm += '<div class="empty">A skip-trace or pending number for '+h(c.Name)+' is hidden until you approve it.</div>'; return; } htm += '<div style="color:var(--muted);font-size:12px;margin-bottom:4px">'+h(c.Name)+' \u00b7 '+h(c['Phone 1']||'no number')+'</div>'; });
+  return htm;
+}
+function addForm(kind){
+  if(kind==='interest') return '<details class="add-box"><summary>+ Add interest</summary><div class="form-row"><input id="inPerson" placeholder="Person"><input id="inRole" placeholder="Role"><input id="inShare" placeholder="Share"><input id="inStatus" placeholder="Status"><button class="btn sm" id="addInterest">Add interest</button></div></details>';
+  return '<details class="add-box"><summary>+ Add lien</summary><div class="form-row"><input id="lnType" placeholder="Type"><input id="lnHolder" placeholder="Holder"><input id="lnAmt" placeholder="Amount"><input id="lnAsOf" placeholder="As of"><button class="btn sm" id="addLien">Add lien</button></div></details>';
+}
+
+function viewToday(){
+  return api('crmListProperties', { groupBy:'parish' }).then(function(data){
+    var flat=[];
+    (data.groups||[]).forEach(function(g){ g.rows.forEach(function(r){ flat.push(r); }); });
+    if(typeof CRM!=='undefined' && CRM.sortProperties) flat=CRM.sortProperties(flat);
+    else flat.sort(function(a,b){ return (a._overdue===b._overdue)?0:(a._overdue?-1:1); });
+    var ready=[], overdue=[], hold=[];
+    flat.forEach(function(r){
+      if(r._board==='hold' || /on hold/i.test(r.Stage||'')) hold.push(r);
+      else if(r._gate && r._gate.pass) ready.push(r);
+      else if(r._overdue) overdue.push(r);
+    });
+    var html='<div class="panel" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><b>Power Hour is for prepared calls only.</b><div class="sub" style="color:var(--muted)">The gate is the default; an override is logged; Push to dialer sends any lead. The dialer stays on its existing URL.</div></div><button class="btn primary" data-go="dialer">Open Power Hour dialer</button></div>';
+    html += sectionList('Ready to call', ready);
+    html += sectionList('Overdue, still researching', overdue);
+    if(hold.length) html += sectionList('On hold', hold);
+    document.getElementById('content').innerHTML=html;
+    document.getElementById('subtitle').textContent = ready.length+' ready \u00b7 '+overdue.length+' overdue research';
+    document.querySelectorAll('[data-push]').forEach(function(b){
+      b.onclick=function(e){ e.preventDefault(); e.stopPropagation(); api('crmPushToDialer',{propertyId:b.getAttribute('data-push')}).then(function(d){ toast(d&&d.existing?'Already queued (order '+d.order+')':'Pushed to dialer'+(d&&d.order?(' \u00b7 '+d.order):'')); }).catch(function(err){ toast(err.message); }); };
+    });
+  });
+}
+function sectionList(title, rows){
+  var html='<h3 style="margin:12px 0 6px;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase">'+h(title)+'</h3>';
+  if(!rows.length) return html+'<div class="empty">None right now.</div>';
+  rows.forEach(function(r){
+    html += '<div class="today-row" data-open="'+h(r.PropertyID)+'"><div><b>'+h(r.Address)+'</b>'+(r._overridden||r.GateOverrideReason?'<span class="ov-badge">Overridden</span>':'')+'<div style="color:var(--muted);font-size:11px">'+h(r.Stage)+'</div></div>';
+    html += '<button class="btn sm go" data-push="'+h(r.PropertyID)+'">\u2192 Dialer</button>';
+    html += '<div class="act '+(r._overdue?'late':'')+'">'+h(r['Next Action Date']||'')+' \u00b7 '+h(r['Next Action']||'')+'</div></div>';
+  });
+  return html;
+}
+
+function viewBoard(){
+  return api('crmGetBoard', {}).then(function(data){
+    function col(title, rows, empty){
+      var s='<div class="lane"><h2>'+title+' \u00b7 '+(rows||[]).length+'</h2><div class="lane-cards">';
+      if(!rows||!rows.length) s += '<div class="empty">'+(empty||'None')+'</div>';
+      (rows||[]).forEach(function(r){ s += '<article class="card'+(r._overdue?' overdue':'')+'" data-open="'+h(r.PropertyID)+'"><b>'+h(r.Address)+'</b><div style="color:var(--muted);font-size:11px;margin-top:3px">'+h(r.Stage)+' \u00b7 '+h(r._sourceShort||'')+'</div><div class="next '+(r._overdue?'late':'')+'">'+h(r['Next Action Date']||'')+' \u00b7 '+h(r['Next Action']||'')+'</div></article>'; });
+      return s+'</div></div>';
+    }
+    var html='<p style="color:var(--muted);margin-bottom:10px">Three lanes. Offer and contract stay distinct. A stage change still needs a next action.</p>';
+    html += '<div class="lanes">'+col('Research', data.lanes.research)+col('In play', data.lanes.inplay);
+    html += '<div class="lane deals-lane"><h2>Deals</h2><div class="sublanes">'+col('Offer', data.lanes.offer,'No offers out')+col('Contract', data.lanes.contract,'No contracts')+'</div></div></div>';
+    document.getElementById('content').innerHTML=html;
+  });
+}
+
+function viewSources(){
+  return api('crmGetSourceReport', {}).then(function(data){
+    var html='<table class="list report"><thead><tr><th>Source</th><th>Parish</th><th>Leads</th><th>Research</th><th>In play</th><th>Offer</th><th>Contract</th><th>Hold</th><th>Gated</th></tr></thead><tbody>';
+    (data.rows||[]).forEach(function(r){
+      html += '<tr><td>'+h(r.source)+'</td><td>'+h(r.parish)+'</td><td class="mono">'+r.leads+'</td><td class="mono">'+r.researching+'</td><td class="mono">'+r.contacted+'</td><td class="mono">'+r.offer+'</td><td class="mono">'+r.contract+'</td><td class="mono">'+r.hold+'</td><td class="mono">'+r.gated+'</td></tr>';
+    });
+    html += '</tbody></table><div class="footer">Live from the CRM COPY. The gate is the default; an override is logged; Push to dialer sends any lead.</div>';
+    document.getElementById('content').innerHTML=html;
+    document.getElementById('subtitle').textContent = data.total+' properties';
+  });
+}
+
+function viewIntake(){
+  return api('crmGetIntake', {}).then(function(data){
+    state.intake=data;
+    var html='<p style="color:var(--muted);margin-bottom:10px">Paste a code-list dump, then run the steps in order. Vacant lots need two signals. Scoring waits on the Abstractor queue. No PACER. No skip trace from this screen. Promotion writes only to this CRM COPY.</p>';
+    html += '<div class="panel" style="margin-bottom:10px"><div class="sec-h"><h3>1. Normalize a dump</h3></div>';
+    html += '<div class="form-row"><input id="dumpSource" value="Code enforcement"><input id="dumpParish" value="Jefferson"><input id="dumpNotes" placeholder="Notes (use TEST-ROLLBACK if this is a trial)" style="flex:1"></div>';
+    html += '<textarea id="dumpJson" placeholder="Paste JSON array of rows (address, complaint_no / case, status, violation_type, description, optional parcel and assessor fields)"></textarea>';
+    html += '<div class="form-row"><button class="btn primary" id="ingest">Ingest and count</button></div></div>';
+    html += '<div class="chips">';
+    [['Dumps', (data.dumps||[]).length],['Staging',(data.staging||[]).length],['Rejects',(data.rejects||[]).length],['Abstractor queue',(data.abstractorQueue||[]).length],['Scores',(data.scores||[]).length],['Watch',(data.watch||[]).length]].forEach(function(c){ html += '<span class="chip on">'+c[0]+' <span class="n">'+c[1]+'</span></span>'; });
+    html += '</div>';
+    html += '<div class="form-row"><input id="dumpId" placeholder="Dump ID (optional filter)"><button class="btn sm" id="dedupe">2. Dedupe</button><button class="btn sm" id="vacant">3. Vacant-lot cut</button><button class="btn sm" id="queueAbs">4. Queue Abstractor</button><button class="btn sm" id="score">5. Score completed</button><button class="btn sm primary" id="promote">6. Promote 5+ / Watch 3\u20134</button><button class="btn sm danger" id="rollback">Rollback dump (stamp only)</button></div>';
+    html += miniTable('Recent dumps', data.dumps||[], ['DumpID','Timestamp','Parish','RowsIn','RowsOut','Dropped','Notes']);
+    html += miniTable('Rejects', (data.rejects||[]).slice(-15), ['Date','Address','Reason','Trigger','Note']);
+    html += keepRejectBar(data);
+    html += miniTable('Abstractor queue', data.abstractorQueue||[], ['RequestID','Address','Status','RequestedAt','Notes']);
+    html += miniTable('Scores', data.scores||[], ['Address','Heirs','Tax','Code','Damage','Equity','Contact','Total','Bucket']);
+    html += miniTable('Watch (3\u20134)', data.watch||[], ['Address','Parish','ScoreTotal','Date']);
+    document.getElementById('content').innerHTML=html;
+    if(state.dumpId && document.getElementById('dumpId')) document.getElementById('dumpId').value=state.dumpId;
+    function did(){ var v=document.getElementById('dumpId').value; state.dumpId=v; return v; }
+    document.getElementById('ingest').onclick=function(){
+      var rows; try{ var raw=document.getElementById('dumpJson').value.trim(); var j=JSON.parse(raw); rows=j.rows||j; }catch(e){ toast('JSON could not be parsed'); return; }
+      api('crmIntakeIngest',{rows:rows, source:document.getElementById('dumpSource').value, parish:document.getElementById('dumpParish').value, notes:document.getElementById('dumpNotes').value, dumpId:did()||undefined})
+        .then(function(d){ toast('In '+d.rowsIn+' \u00b7 out '+d.rowsOut+' \u00b7 drop '+d.dropped+' \u00b7 '+d.dumpId); viewIntake(); }).catch(function(e){ toast(e.message); });
+    };
+    document.getElementById('dedupe').onclick=function(){ api('crmIntakeDedupe',{dumpId:did()}).then(function(d){ toast('Kept '+d.kept+' \u00b7 rejected '+d.rejected); viewIntake(); }).catch(function(e){ toast(e.message); }); };
+    document.getElementById('vacant').onclick=function(){ api('crmIntakeVacant',{dumpId:did()}).then(function(d){ toast('Cut '+d.rejected+' vacant (two signals). One-signal held: '+d.oneSignal); viewIntake(); }).catch(function(e){ toast(e.message); }); };
+    document.getElementById('queueAbs').onclick=function(){ api('crmIntakeQueueAbstractor',{dumpId:did()}).then(function(d){ toast('Queued '+d.queued+' for Abstractor'); viewIntake(); }).catch(function(e){ toast(e.message); }); };
+    document.getElementById('score').onclick=function(){ api('crmIntakeScore',{dumpId:did()}).then(function(d){ toast('Scored '+d.scored+' \u00b7 blocked '+d.blocked); viewIntake(); }).catch(function(e){ toast(e.message); }); };
+    document.getElementById('promote').onclick=function(){ api('crmIntakePromote',{dumpId:did()}).then(function(d){ toast('Promoted '+(d.promoted||[]).length+' \u00b7 watch '+(d.watched||[]).length); viewIntake(); }).catch(function(e){ toast(e.message); }); };
+    
+    document.querySelectorAll('[data-keep]').forEach(function(b){
+      b.onclick=function(){ api('crmIntakeKeepReject',{stagingId:b.getAttribute('data-keep')}).then(function(){ toast('Kept with logged override'); viewIntake(); }).catch(function(e){ toast(e.message); }); };
+    });
+
+    document.getElementById('rollback').onclick=function(){ var id=did(); if(!id){ toast('Enter a dump ID'); return;} api('crmIntakeRollbackDump',{dumpId:id}).then(function(){ toast('Dump stamped rolled back, rows not deleted'); viewIntake(); }).catch(function(e){ toast(e.message); }); };
+  });
+}
+function miniTable(title, rows, cols){
+  var html='<h3 style="margin:16px 0 6px;font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase">'+h(title)+'</h3>';
+  html += '<div class="table-scroll">';
+  if(!rows.length) return html+'<div class="empty">None yet.</div></div>';
+  html += '<table class="list report"><thead><tr>'+cols.map(function(c){return '<th>'+h(c)+'</th>';}).join('')+'</tr></thead><tbody>';
+  rows.slice(-20).forEach(function(r){ html += '<tr>'+cols.map(function(c){ return '<td>'+h(r[c]==null?'':r[c])+'</td>'; }).join('')+'</tr>'; });
+  return html+'</tbody></table></div>';
+}
+
+
+function keepRejectBar(data){
+  var rejected=(data.staging||[]).filter(function(r){ return String(r.Disposition||'')==='Rejected'; });
+  if(!rejected.length) return '';
+  var html='<div class="form-row" style="margin-top:8px">';
+  rejected.forEach(function(r){
+    html += '<button class="btn sm" data-keep="'+h(r.StagingID)+'">Keep anyway: '+h(r.Address)+'</button>';
+  });
+  return html+'</div>';
+}
+function viewOverrides(){
+  return api('crmGetOverrideLog', {}).then(function(data){
+    var html='<p style="color:var(--muted);margin-bottom:10px">Read-only log. This view never blocks an action. Every override is written first under a lock.</p>';
+    html += miniTable('Override log', data.rows||[], ['Timestamp','By','Device','Action','PropertyID','StagingID','Rule','Detail','Reason','Result']);
+    document.getElementById('content').innerHTML=html;
+    document.getElementById('subtitle').textContent = (data.rows||[]).length+' of '+(data.total||0);
+  });
+}
+
+/* Preview adapter is filled by build-preview.py when PREVIEW is true; live page no-ops. */
+function previewApi(action, payload){ return Promise.reject(new Error('Preview adapter missing')); }
+
+document.getElementById('search').addEventListener('keydown', function(e){ if(e.key==='Enter'){ state.q=e.target.value; if(state.view==='properties') draw(); }});
+window.addEventListener('hashchange', function(){
+  var m=location.hash.match(/^#\/property\/([^/?#]+)(?:\/(override))?/);
+  if(m){ state.view='property'; state.propertyId=decodeURIComponent(m[1]); draw(); return; }
+  var v=(location.hash||'#/properties').replace(/^#\//,'');
+  if(['properties','today','board','intake','sources','overrides'].indexOf(v)>=0){ state.view=v; draw(); }
+});
+function showOpenFromLauncher(){
+  var t=document.getElementById('title'); if(t) t.textContent='Nsyte CRM';
+  var s=document.getElementById('subtitle'); if(s) s.textContent='';
+  var c=document.getElementById('content'); if(c) c.innerHTML='<p class="empty">Open this CRM from your launcher.</p>';
+}
+if(!API_KEY){ showOpenFromLauncher(); }
+else if(location.hash) window.dispatchEvent(new Event('hashchange'));
+else draw();
+</script>
+</body>
+</html>
