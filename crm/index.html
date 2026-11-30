@@ -20,85 +20,98 @@
   </script>
   <title>Nsyte CRM (TEST COPY)</title>
   <style>
+    :root {
+      --brand:#2F5BEA;
+      --brand-2:#6D5BF5;
+    }
     :root, html[data-theme="dark"] {
       color-scheme: dark;
-      --bg:#0a0b0e; --sidebar:#0c0d11; --surface:#14161c; --surface-2:#1a1d25; --surface-3:#21242e;
-      --line:rgba(255,255,255,.055); --line-strong:rgba(255,255,255,.1);
-      --text:#f2f3f5; --muted:#8b8e99; --dim:#61646e;
-      --accent:#3ee08f; --accent-soft:rgba(62,224,143,.12); --accent-softer:rgba(62,224,143,.06);
-      --on-accent:#062616;
-      --danger:#ff5d6c; --danger-soft:rgba(255,93,108,.12); --danger-line:rgba(255,93,108,.35);
-      --warn:#f0b429; --warn-soft:rgba(240,180,41,.12);
-      --info:#6ea8ff; --purple:#c08bff; --orange:#ff8a4c; --teal:#4ad4d0;
-      --wash:rgba(255,255,255,.03); --faint:rgba(255,255,255,.06); --lane:rgba(255,255,255,.02);
-      --sticky-bg:rgba(10,11,14,.94); --overlay:rgba(0,0,0,.55);
-      --accent-line:rgba(62,224,143,.28); --cited-bg:rgba(255,138,76,.15);
-      --test-fg:#fdba74; --test-line:rgba(253,186,116,.35);
+      --bg:#0b0d14; --sidebar:#0b1024; --surface:#14182a; --surface-2:#1a1f33; --surface-3:#222844;
+      --line:rgba(255,255,255,.07); --line-strong:rgba(255,255,255,.12);
+      --text:#f3f5fb; --muted:#9aa3c2; --dim:#6f7693;
+      --primary:var(--brand); --primary-hover:#4d73f5; --violet:#8b7cff;
+      --accent:#8fa6ff; --accent-soft:rgba(47,91,234,.22); --accent-softer:rgba(47,91,234,.10);
+      --on-accent:#ffffff; --on-primary:#ffffff;
+      --danger:#ff6b7a; --danger-soft:rgba(255,93,108,.14); --danger-line:rgba(255,93,108,.38);
+      --warn:#f0b429; --warn-soft:rgba(240,180,41,.14);
+      --info:#6ea8ff; --purple:var(--violet); --orange:#ff8a4c; --teal:#5b8def;
+      --wash:rgba(255,255,255,.03); --faint:rgba(255,255,255,.07); --lane:rgba(255,255,255,.025);
+      --sticky-bg:rgba(11,13,20,.94); --overlay:rgba(0,0,0,.55);
+      --accent-line:rgba(143,166,255,.38); --cited-bg:rgba(255,138,76,.16);
+      --test-fg:#fdba74; --test-line:rgba(253,186,116,.35); --nav-test:#fdba74; --nav-test-line:rgba(253,186,116,.45);
+      --nav-text:#f4f6ff; --nav-muted:#a8b0d6; --nav-line:rgba(255,255,255,.08);
+      --col-research:#3d5a80; --col-contacted:var(--brand); --col-hold:#c98412; --col-offer:var(--brand-2); --col-contract:#1f8a5b;
     }
     html[data-theme="light"] {
       color-scheme: light;
-      --bg:#f3f4f7; --sidebar:#e8eaef; --surface:#ffffff; --surface-2:#eef0f4; --surface-3:#e3e6ed;
-      --line:rgba(20,22,30,.08); --line-strong:rgba(20,22,30,.16);
-      --text:#16181d; --muted:#5a5e69; --dim:#7a7e8a;
-      --accent:#0b8f52; --accent-soft:rgba(11,143,82,.14); --accent-softer:rgba(11,143,82,.07);
-      --on-accent:#ffffff;
+      --bg:#f3f5f9; --sidebar:#151b3b; --surface:#ffffff; --surface-2:#eef1f8; --surface-3:#e3e8f4;
+      --line:rgba(21,27,59,.08); --line-strong:rgba(21,27,59,.16);
+      --text:#16182a; --muted:#5a6178; --dim:#7a8196;
+      --primary:var(--brand); --primary-hover:#1e48d4; --violet:var(--brand-2);
+      --accent:var(--brand); --accent-soft:rgba(47,91,234,.12); --accent-softer:rgba(47,91,234,.06);
+      --on-accent:#ffffff; --on-primary:#ffffff;
       --danger:#c42136; --danger-soft:rgba(196,33,54,.12); --danger-line:rgba(196,33,54,.35);
       --warn:#9a6a00; --warn-soft:rgba(154,106,0,.16);
-      --info:#1d5fd0; --purple:#6b32c4; --orange:#c45610; --teal:#0b7d79;
-      --wash:rgba(20,22,30,.03); --faint:rgba(20,22,30,.06); --lane:rgba(20,22,30,.03);
-      --sticky-bg:rgba(243,244,247,.94); --overlay:rgba(20,22,30,.45);
-      --accent-line:rgba(11,143,82,.32); --cited-bg:rgba(196,86,16,.14);
-      --test-fg:#9a5a10; --test-line:rgba(154,90,16,.35);
+      --info:#1d5fd0; --purple:var(--brand-2); --orange:#c45610; --teal:#2f5bea;
+      --wash:rgba(21,27,59,.03); --faint:rgba(21,27,59,.06); --lane:rgba(21,27,59,.03);
+      --sticky-bg:rgba(243,245,249,.94); --overlay:rgba(21,27,59,.45);
+      --accent-line:rgba(47,91,234,.32); --cited-bg:rgba(196,86,16,.14);
+      --test-fg:#9a5a10; --test-line:rgba(154,90,16,.35); --nav-test:#fdba74; --nav-test-line:rgba(253,186,116,.45);
+      --nav-text:#f4f6ff; --nav-muted:#b4bbe0; --nav-line:rgba(255,255,255,.08);
+      --col-research:#3d5a80; --col-contacted:var(--brand); --col-hold:#c98412; --col-offer:var(--brand-2); --col-contract:#1f8a5b;
     }
     @media (prefers-color-scheme: light) {
       :root:not([data-theme]) {
         color-scheme: light;
-        --bg:#f3f4f7; --sidebar:#e8eaef; --surface:#ffffff; --surface-2:#eef0f4; --surface-3:#e3e6ed;
-        --line:rgba(20,22,30,.08); --line-strong:rgba(20,22,30,.16);
-        --text:#16181d; --muted:#5a5e69; --dim:#7a7e8a;
-        --accent:#0b8f52; --accent-soft:rgba(11,143,82,.14); --accent-softer:rgba(11,143,82,.07);
-        --on-accent:#ffffff;
+        --bg:#f3f5f9; --sidebar:#151b3b; --surface:#ffffff; --surface-2:#eef1f8; --surface-3:#e3e8f4;
+        --line:rgba(21,27,59,.08); --line-strong:rgba(21,27,59,.16);
+        --text:#16182a; --muted:#5a6178; --dim:#7a8196;
+        --primary:var(--brand); --primary-hover:#1e48d4; --violet:var(--brand-2);
+        --accent:var(--brand); --accent-soft:rgba(47,91,234,.12); --accent-softer:rgba(47,91,234,.06);
+        --on-accent:#ffffff; --on-primary:#ffffff;
         --danger:#c42136; --danger-soft:rgba(196,33,54,.12); --danger-line:rgba(196,33,54,.35);
         --warn:#9a6a00; --warn-soft:rgba(154,106,0,.16);
-        --info:#1d5fd0; --purple:#6b32c4; --orange:#c45610; --teal:#0b7d79;
-        --wash:rgba(20,22,30,.03); --faint:rgba(20,22,30,.06); --lane:rgba(20,22,30,.03);
-        --sticky-bg:rgba(243,244,247,.94); --overlay:rgba(20,22,30,.45);
-        --accent-line:rgba(11,143,82,.32); --cited-bg:rgba(196,86,16,.14);
-        --test-fg:#9a5a10; --test-line:rgba(154,90,16,.35);
+        --info:#1d5fd0; --purple:var(--brand-2); --orange:#c45610; --teal:#2f5bea;
+        --wash:rgba(21,27,59,.03); --faint:rgba(21,27,59,.06); --lane:rgba(21,27,59,.03);
+        --sticky-bg:rgba(243,245,249,.94); --overlay:rgba(21,27,59,.45);
+        --accent-line:rgba(47,91,234,.32); --cited-bg:rgba(196,86,16,.14);
+        --test-fg:#9a5a10; --test-line:rgba(154,90,16,.35); --nav-test:#fdba74; --nav-test-line:rgba(253,186,116,.45);
+        --nav-text:#f4f6ff; --nav-muted:#b4bbe0; --nav-line:rgba(255,255,255,.08);
+        --col-research:#3d5a80; --col-contacted:var(--brand); --col-hold:#c98412; --col-offer:var(--brand-2); --col-contract:#1f8a5b;
       }
     }
     *{box-sizing:border-box;margin:0;padding:0}
-    html,body{background:var(--bg);color:var(--text);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
     button,input,select,textarea{font:inherit;color:inherit}
     button{cursor:pointer}
     a{color:var(--accent)}
-    .app{display:flex;min-height:100vh;min-height:100dvh}
-    .sidebar{width:220px;background:var(--sidebar);border-right:1px solid var(--line);padding:16px 12px 80px;flex-shrink:0}
+    .app{display:flex;height:100%;min-height:100%;overflow:hidden}
+    .sidebar{width:216px;background:var(--sidebar);border-right:1px solid var(--nav-line);padding:16px 10px 16px;flex-shrink:0;display:flex;flex-direction:column;color:var(--nav-text);height:100%;min-height:0;overflow:auto}
     .brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px}
-    .logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(180deg,#4af0a4,var(--accent));color:var(--on-accent);font-weight:700;display:grid;place-items:center}
+    .logo{width:28px;height:28px;border-radius:7px;background:linear-gradient(180deg,var(--brand-2),var(--brand));color:var(--on-primary);font-weight:700;display:grid;place-items:center}
     .brand strong{display:block;font-size:14px}
-    .brand span{display:block;font-size:10px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
-    .nav a,.nav button{display:flex;width:100%;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);text-decoration:none;text-align:left}
-    .nav a.active,.nav button.active{background:var(--accent-soft);color:var(--accent)}
-    .pill-test{margin:12px 8px;display:inline-flex;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--test-fg);border:1px solid var(--test-line);padding:2px 6px;border-radius:999px}
-    .main{flex:1;min-width:0;display:flex;flex-direction:column}
-    .topbar{height:52px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line)}
+    .brand span{display:block;font-size:10px;color:var(--nav-muted);letter-spacing:.08em;text-transform:uppercase}
+    .nav a,.nav button{display:flex;width:100%;align-items:center;gap:10px;padding:8px 10px;border:0;border-radius:6px;background:transparent;color:var(--nav-muted);text-decoration:none;text-align:left;font-weight:600}
+    .nav a.active,.nav button.active{background:var(--primary);color:var(--on-primary)}
+    .pill-test{margin:auto 8px 0;display:inline-flex;font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--nav-test);border:1px solid var(--nav-test-line);padding:2px 6px;border-radius:999px;width:max-content;background:rgba(0,0,0,.2)}
+    .main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+    .topbar{height:52px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line)}
     .topbar h1{font-size:16px;font-weight:600}
     .topbar .sub{color:var(--muted);font-size:12px}
     .spacer{flex:1}
     .search{height:32px;min-width:160px;flex:0 1 240px;background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:0 10px;color:var(--text)}
-    .content{flex:1;padding:14px 18px 24px;overflow:auto}
+    .content{flex:1;min-height:0;padding:14px 18px 24px;overflow:auto;display:flex;flex-direction:column}
     .chip{height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--muted);font-size:12px;display:inline-flex;align-items:center;gap:6px}
     .chip.on{background:var(--surface-2);color:var(--text)}
     .chip .n{font-variant-numeric:tabular-nums;font-size:10px;color:var(--dim)}
     .chip.on .n{color:var(--accent)}
     .btn{height:32px;padding:0 12px;border:0;border-radius:8px;background:var(--surface-3);color:var(--text);font-weight:600}
-    .btn.primary{background:var(--accent);color:var(--on-accent)}
+    .btn.primary{background:var(--primary);color:var(--on-primary)}
     .btn.danger{background:var(--danger-soft);color:var(--danger)}
     .btn.sm{height:26px;padding:0 8px;font-size:11px}
     .toggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
     .toggle button{border:0;background:transparent;color:var(--muted);padding:6px 10px}
-    .toggle button.on{background:var(--surface-2);color:var(--text)}
+    .toggle button.on{background:var(--primary);color:var(--on-primary)}
     .views{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
     .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
     .k{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-right:4px}
@@ -119,7 +132,7 @@
     .pill.Lien{background:var(--danger-soft);color:var(--danger)}
     .dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
     .dot.QO{background:var(--accent)}.dot.FF{background:var(--info)}.dot.MT{background:var(--purple)}
-    .footer{font-size:12px;color:var(--muted);margin-top:10px}
+    .footer{font-size:12px;color:var(--muted);margin-top:10px;flex-shrink:0}
     .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
     .grid5{display:grid;grid-template-columns:1.15fr 1fr 1fr;grid-template-rows:auto auto;gap:10px}
     .grid5 .wide{grid-column:2/4}
@@ -160,8 +173,12 @@
     textarea{width:100%;min-height:80px}
     .toast{position:fixed;bottom:16px;right:16px;background:var(--surface-3);border:1px solid var(--line-strong);padding:8px 12px;border-radius:8px;display:none;z-index:40}
     .bottom-nav{display:none}
-    .sticky-bar{position:fixed;left:220px;right:0;bottom:0;z-index:25;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--sticky-bg);border-top:1px solid var(--line-strong)}
-    .view-property .content{padding-bottom:88px}
+    .sticky-bar{position:fixed;left:216px;right:0;bottom:0;z-index:25;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--sticky-bg);border-top:1px solid var(--line-strong)}
+    .content{flex:1;overflow:auto}
+    .view-property .content{padding-bottom:12px;min-height:0}
+    .view-property .sticky-bar{position:relative;left:auto;right:auto;bottom:auto;flex-shrink:0}
+    .prop-side{position:sticky;top:0;max-height:100%;overflow:auto}
+    .ev p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
     .ov-sheet{position:fixed;inset:0;background:var(--overlay);z-index:50;display:flex;align-items:flex-end;justify-content:center}
     .ov-sheet[hidden]{display:none}
     .ov-card{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
@@ -189,11 +206,76 @@
     .hide-search .search{display:none}
     .mono{font-variant-numeric:tabular-nums}
     .money.neg{color:var(--danger)}
-    @media (max-width:800px){
+    .kanban{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch;min-height:0;flex:1}
+    .kcol{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+    .kcol-h{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;color:#fff;font-size:12px;font-weight:800}
+    .kcol-h .n{background:#fff;color:#16182a;border-radius:10px;padding:0 7px;min-width:18px;text-align:center;font-size:11px;font-weight:800}
+    .kcol.research .kcol-h{background:var(--col-research)}
+    .kcol.contacted .kcol-h{background:var(--col-contacted)}
+    .kcol.hold .kcol-h{background:var(--col-hold)}
+    .kcol.offer .kcol-h{background:var(--col-offer)}
+    .kcol.contract .kcol-h{background:var(--col-contract)}
+    .kcol-b{padding:8px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex:1;min-height:0}
+    .kcard{background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;padding:8px 9px;cursor:pointer;box-shadow:0 1px 2px rgba(16,22,40,.06)}
+    .kcard:hover{border-color:var(--primary)}
+    .kcard .addr{font-size:13px;font-weight:700;color:var(--text);line-height:1.25}
+    .kcard .meta{font-size:11px;color:var(--muted);margin-top:2px}
+    .kcard .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+    .kcard .val{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:12px;font-variant-numeric:tabular-nums}
+    .kcard .next{font-size:11px;margin-top:4px;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+    .kcard .next.late{color:var(--danger);font-weight:700}
+    .kcard .addr{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+    .tag{display:inline-flex;height:16px;align-items:center;padding:0 6px;border-radius:3px;font-size:10px;font-weight:800}
+    .tag.src{background:var(--accent-soft);color:var(--accent)}
+    .tag.lane{background:rgba(109,91,245,.14);color:var(--violet)}
+    .prop-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+    .prop-workspace{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:0;min-width:0}
+    .prop-main{padding-right:12px;min-width:0}
+    .prop-side{border-left:1px solid var(--line);padding:0 0 0 12px;min-width:0;display:flex;flex-direction:column;gap:0}
+    .rsec{padding:0 0 12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+    .rsec h3{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+    .task{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 9px;margin-bottom:6px}
+    .task b{display:block;font-size:13px}
+    .task span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+    .task.late span{color:var(--danger);font-weight:700}
+    .tl{position:relative}
+    .tl:before{content:"";position:absolute;left:4px;top:6px;bottom:10px;width:2px;background:var(--accent-soft)}
+    .ev{display:grid;grid-template-columns:14px 1fr;gap:8px;padding:0 0 10px;position:relative}
+    .ev .dot{width:10px;height:10px;border-radius:50%;background:var(--primary);margin-top:3px;box-shadow:0 0 0 3px var(--accent-soft)}
+    .ev p{font-size:12px;line-height:1.35}
+    .ev em{display:block;font-style:normal;color:var(--dim);font-size:11px;margin-top:2px}
+    .composer{margin-top:auto;padding-top:10px}
+    .composer textarea{width:100%;min-height:64px;background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;padding:7px 8px}
+    .pipe{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 2px;position:relative}
+    .pipe:before{content:"";position:absolute;left:16px;right:16px;top:50%;height:2px;background:var(--line-strong);z-index:0}
+    .bubble{position:relative;z-index:1;height:26px;padding:0 10px;border-radius:13px;background:var(--surface-2);color:var(--muted);font-size:11px;font-weight:800;display:inline-flex;align-items:center;white-space:nowrap;border:1px solid var(--line)}
+    .bubble.on{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+    .src-badge{display:inline-flex;height:22px;align-items:center;padding:0 8px;border-radius:3px;font-size:11px;font-weight:800;background:rgba(109,91,245,.14);color:var(--violet)}
+    .money3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+    .money3 .m{background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+    .money3 .m s{display:block;font-size:10px;color:var(--dim);text-decoration:none;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .money3 .m b{display:block;font-size:14px;font-weight:800;margin-top:1px}
+    .person{margin:0 0 8px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+    .chip.on{background:var(--accent-soft);color:var(--text);border-color:var(--primary)}
+    .prop-main .grid5{grid-template-columns:1fr 1fr;grid-template-rows:none}
+    .prop-main .grid5 .wide,.prop-main #ready-sec,.prop-main #pipeline-sec{grid-column:1 / -1}
+
+        @media (max-width:800px){
+      .content{display:block}
+      .kanban{display:flex;overflow-x:auto;gap:10px;align-items:stretch;flex:none;height:auto;min-height:0;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+      .kcol{flex:0 0 260px;max-height:none;min-height:240px}
+      .kcol-b{max-height:none;overflow:visible}
+      .prop-workspace{grid-template-columns:1fr}
+      .prop-main{padding-right:0}
+      .prop-side{border-left:0;border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}
+      .pipe{flex-wrap:wrap;justify-content:flex-start}
+      .pipe:before{display:none}
+      .money3{grid-template-columns:1fr 1fr 1fr}
+
       .sidebar{display:none}
-      .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--sidebar);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:30;justify-content:space-around}
-      .bottom-nav button{border:0;background:transparent;color:var(--muted);font-size:10px;font-weight:600}
-      .bottom-nav button.active{color:var(--accent)}
+      .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--sidebar);border-top:1px solid var(--nav-line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:30;justify-content:space-around}
+      .bottom-nav button{border:0;background:transparent;color:var(--nav-muted);font-size:10px;font-weight:600}
+      .bottom-nav button.active{color:#fff}
       .content{padding:10px 10px calc(96px + env(safe-area-inset-bottom))}
       .sticky-bar{left:0;bottom:calc(46px + env(safe-area-inset-bottom));padding:10px}
       .view-property .content{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
@@ -319,6 +401,8 @@ var state = {
   groupBy: 'parish',
   codes: [],
   lanes: [],
+  sourceKeys: [],
+  propLayout: 'grid',
   q: '',
   collapsed: {},
   list: null,
@@ -330,6 +414,10 @@ var state = {
   dumpId: '',
   lastReasons: []
 };
+try {
+  var _pl = localStorage.getItem('CRM_PROP_LAYOUT');
+  if(_pl==='grid'||_pl==='list') state.propLayout=_pl;
+} catch(e){}
 
 try { state.lastReasons = JSON.parse(localStorage.getItem('CRM_OVERRIDE_REASONS')||'[]'); } catch(e){ state.lastReasons=[]; }
 
@@ -343,6 +431,10 @@ var NAV = [
 ];
 
 function h(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+function maskPhonesInText(s){
+  return String(s==null?'':s).replace(/(\+?1[-.\s]?)?(?:\(?(\d{3})\)?[-.\s]?)(\d{3})[-.\s]?(\d{4})\b/g, function(_,c,a,m,l){ return '('+a+') \u2022\u2022\u2022-'+l; });
+}
+function hx(s){ return h(maskPhonesInText(s)); }
 function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(function(){ t.style.display='none'; }, 2800); }
 function money(n){ if(n==null||n==='') return '\u2014'; var x=Number(String(n).replace(/[$,]/g,'')); if(!isFinite(x)) return '\u2014'; var k=Math.abs(x)>=1000? (x/1000).toFixed(Math.abs(x)>=10000?0:1)+'k': String(Math.round(x)); return (x<0?'-':'')+'$'+k.replace('-',''); }
 
@@ -456,6 +548,7 @@ document.addEventListener('click', function(e){
 });
 
 function draw(){
+  var staleBar=document.querySelector('.main > .sticky-bar'); if(staleBar) staleBar.remove();
   renderNav();
   var titles = {properties:'All Properties', today:'Today', board:'Board', intake:'Intake', sources:'Lead Sources', property:'Property', overrides:'Override log'};
   document.getElementById('title').textContent = titles[state.view]||'CRM';
@@ -465,18 +558,128 @@ function draw(){
   Promise.resolve(maybeMigrate()).then(function(){ return fn && fn(); }).catch(function(err){ document.getElementById('content').innerHTML = '<p class="empty">'+h(err.message)+' <button class="btn sm" id="retry">Retry</button></p>'; var b=document.getElementById('retry'); if(b) b.onclick=function(){ draw(); }; });
 }
 
+function flattenGroups(data){
+  var rows=[];
+  (data.groups||[]).forEach(function(g){ (g.rows||[]).forEach(function(r){ rows.push(r); }); });
+  return rows;
+}
+function applySourceFilter(rows){
+  if(!state.sourceKeys||!state.sourceKeys.length) return rows;
+  return rows.filter(function(r){ return state.sourceKeys.indexOf(r._sourceKey)>=0; });
+}
+function sourceChipCounts(rows){
+  var map={};
+  (rows||[]).forEach(function(r){
+    var k=r._sourceKey||'Other';
+    if(!map[k]) map[k]={key:k, short:r._sourceShort||k, n:0};
+    map[k].n++;
+  });
+  return Object.keys(map).sort().map(function(k){ return map[k]; });
+}
+function gridColumns(rows){
+  var cols=[
+    {id:'research',label:'Researching',board:'research',items:[]},
+    {id:'contacted',label:'Contacted',board:'inplay',items:[]},
+    {id:'hold',label:'On Hold',board:'hold',items:[]},
+    {id:'offer',label:'Offer',board:'offer',items:[]},
+    {id:'contract',label:'Contract',board:'contract',items:[]}
+  ];
+  (rows||[]).forEach(function(r){
+    var b=r._board||'research';
+    if(b==='closed') b='contract';
+    var col=cols.filter(function(c){ return c.board===b; })[0]||cols[0];
+    col.items.push(r);
+  });
+  return cols;
+}
+function kcard(r){
+  var late=r._overdue?' late':'';
+  var html='<article class="kcard" data-open="'+h(r.PropertyID)+'">';
+  html += '<div class="addr">'+h(r.Address)+'</div>';
+  html += '<div class="meta">'+h(r._parishAbbr||r.Parish||'')+' \u00b7 '+h(r._sourceShort||r['Lead Source']||'')+'</div>';
+  html += '<div class="tags">';
+  if(r._sourceShort) html += '<span class="tag src">'+h(r._sourceShort)+'</span>';
+  if(r._lane) html += '<span class="tag lane">'+h(r._lane)+'</span>';
+  html += '<span class="pill '+h(r._code)+'">'+h(r._code)+'</span>';
+  if(r._overridden||r.GateOverrideReason) html += '<span class="ov-badge">Overridden</span>';
+  html += '</div>';
+  if(r._ask!=null||r._profit!=null) html += '<div class="val"><span>As-is '+money(r._ask)+'</span><b>'+(r._profit!=null?money(r._profit)+' spread':'\u2014')+'</b></div>';
+  html += '<div class="next'+late+'">'+h(r['Next Action Date']||'')+(r['Next Action']?' \u00b7 '+hx(r['Next Action']):'')+'</div>';
+  return html+'</article>';
+}
+function setPropLayout(layout){
+  state.propLayout=layout;
+  try{ localStorage.setItem('CRM_PROP_LAYOUT', layout); }catch(e){}
+}
+function activityItems(data){
+  var items=[];
+  (data.activity||[]).forEach(function(a){
+    items.push({
+      t:a.Timestamp||a.Date||a.When||'',
+      text:a.Note||a.Notes||a.Summary||a.Result||a.Action||a.Type||'Activity',
+      who:[a.By||a.Actor||a.Source||'', a.Type||a.Action||''].filter(Boolean).join(' \u00b7 ')
+    });
+  });
+  (data.findings||[]).forEach(function(f){
+    items.push({
+      t:f.Timestamp||f.ReviewedAt||'',
+      text:(f.Finding||'Finding')+(f.Status?' ('+f.Status+')':''),
+      who:[f.Source||'', f.Area||''].filter(Boolean).join(' \u00b7 ')
+    });
+  });
+  items.sort(function(a,b){ return String(b.t).localeCompare(String(a.t)); });
+  return items.slice(0,6);
+}
+function bindPropertyFilters(data){
+  var gParish=document.getElementById('gParish');
+  var gSource=document.getElementById('gSource');
+  if(gParish) gParish.onclick=function(){ state.groupBy='parish'; draw(); };
+  if(gSource) gSource.onclick=function(){ state.groupBy='source'; draw(); };
+  var layG=document.getElementById('layGrid');
+  var layL=document.getElementById('layList');
+  if(layG) layG.onclick=function(){ setPropLayout('grid'); draw(); };
+  if(layL) layL.onclick=function(){ setPropLayout('list'); draw(); };
+  var clear=document.getElementById('clearChips');
+  if(clear) clear.onclick=function(e){ e.preventDefault(); state.codes=[]; state.lanes=[]; state.sourceKeys=[]; draw(); };
+  document.querySelectorAll('[data-code]').forEach(function(b){ b.onclick=function(){ var c=b.getAttribute('data-code'); var i=state.codes.indexOf(c); if(i>=0) state.codes.splice(i,1); else state.codes.push(c); draw(); }; });
+  document.querySelectorAll('[data-lane]').forEach(function(b){ b.onclick=function(){ var c=b.getAttribute('data-lane'); var i=state.lanes.indexOf(c); if(i>=0) state.lanes.splice(i,1); else state.lanes.push(c); draw(); }; });
+  document.querySelectorAll('[data-sourcekey]').forEach(function(b){ b.onclick=function(){ var c=b.getAttribute('data-sourcekey'); var i=state.sourceKeys.indexOf(c); if(i>=0) state.sourceKeys.splice(i,1); else state.sourceKeys.push(c); draw(); }; });
+  document.querySelectorAll('[data-band]').forEach(function(b){ b.onclick=function(){ var k=b.getAttribute('data-band'); state.collapsed[k]=!state.collapsed[k]; draw(); }; });
+  document.querySelectorAll('[data-view]').forEach(function(b){ b.onclick=function(){
+    var v=(data.views||[]).filter(function(x){return x.ViewID===b.getAttribute('data-view');})[0];
+    if(!v) return;
+    var chips={}; try{ chips=JSON.parse(v.ChipsJSON||'{}'); }catch(e){}
+    state.groupBy=v.GroupBy||'parish'; state.codes=chips.codes||[]; state.lanes=chips.lanes||[]; state.sourceKeys=chips.sourceKeys||[]; state.q=chips.q||'';
+    document.getElementById('search').value=state.q; draw();
+  }; });
+  var sv=document.getElementById('saveView');
+  if(sv) sv.onclick=function(){ var name=prompt('Name this view'); if(!name) return; api('crmSaveView',{name:name,groupBy:state.groupBy,codes:state.codes,lanes:state.lanes,q:state.q,sourceKeys:state.sourceKeys}).then(function(){ toast('View saved'); draw(); }).catch(function(e){ toast(e.message); }); };
+}
+
 function viewProperties(){
   return api('crmListProperties', { groupBy: state.groupBy, codes: state.codes, lanes: state.lanes, q: state.q }).then(function(data){
     state.list = data;
-    document.getElementById('subtitle').textContent = data.shown+' of '+data.total;
+    var flatAll = flattenGroups(data);
+    var srcChips = sourceChipCounts(flatAll);
+    var rows = applySourceFilter(flatAll);
+    document.getElementById('subtitle').textContent = rows.length+' of '+data.total;
     var chips = data.chipsFiltered || data.chips;
     var html = '';
-    html += '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">';
-    html += '<div class="toggle"><button class="'+(state.groupBy==='parish'?'on':'')+'" id="gParish">Parish</button><button class="'+(state.groupBy==='source'?'on':'')+'" id="gSource">Source</button></div>';
+    html += '<div class="prop-tools">';
+    html += '<div class="toggle"><button class="'+(state.propLayout==='grid'?'on':'')+'" id="layGrid">Grid</button><button class="'+(state.propLayout==='list'?'on':'')+'" id="layList">List</button></div>';
+    if(state.propLayout==='list'){
+      html += '<div class="toggle"><button class="'+(state.groupBy==='parish'?'on':'')+'" id="gParish">Parish</button><button class="'+(state.groupBy==='source'?'on':'')+'" id="gSource">Source</button></div>';
+    }
     html += '<div class="spacer"></div><button class="btn sm" type="button" disabled>+ Add</button></div>';
     html += '<div class="views" id="views">';
     (data.views||[]).forEach(function(v){ if(String(v.Name).indexOf('(removed)')===0) return; html += '<button class="chip" data-view="'+h(v.ViewID)+'">'+h(v.Name)+'</button>'; });
     html += '<button class="chip" id="saveView">+ Save current</button></div>';
+    html += '<div class="chips"><span class="k">Source</span>';
+    srcChips.forEach(function(s){
+      var on = state.sourceKeys.indexOf(s.key)>=0;
+      html += '<button class="chip '+(on?'on':'')+'" data-sourcekey="'+h(s.key)+'">'+h(s.short)+' <span class="n">'+s.n+'</span></button>';
+    });
+    html += '</div>';
     html += '<div class="chips"><span class="k">Code enf</span> <a href="#" id="clearChips" style="color:var(--dim);font-size:11px;margin-right:6px">clear</a>';
     ['None','Open','Cited','Lien'].forEach(function(c){
       var on = state.codes.indexOf(c)>=0;
@@ -489,44 +692,46 @@ function viewProperties(){
       html += '<button class="chip '+(on?'on':'')+'" data-lane="'+c[0]+'">'+c[1]+' <span class="n">'+(chips.lanes[c[0]]||0)+'</span></button>';
     });
     html += '</div>';
-    (data.groups||[]).forEach(function(g){
-      var collapsed = !!state.collapsed[g.key];
-      html += '<div class="band" data-band="'+h(g.key)+'">'+(collapsed?'\u25b6 ':'\u25bc ')+h(g.key)+' \u00b7 '+g.count+' properties';
-      html += '<span>'+(g.citedLien?g.citedLien+' cited/lien \u00b7 ':'')+'Value '+money(g.ask)+' \u00b7 Spread '+money(g.profit)+' \u00b7 '+g.overdue+' overdue</span></div>';
-      if(!collapsed){
-        html += '<table class="list"><thead><tr><th>Property</th><th>Lane</th><th>'+(state.groupBy==='source'?'Parish':'Source')+'</th><th>Code enf</th><th>Stage</th><th>Value \u2192 Spread</th><th>Next action</th></tr></thead><tbody>';
-        g.rows.forEach(function(r){
-          var late = r._overdue ? ' late' : '';
-          html += '<tr data-open="'+h(r.PropertyID)+'">';
-          html += '<td class="addr"><b>'+h(r.Address)+' <i>'+h(r._parishAbbr)+'</i></b>'+(r._overridden||r.GateOverrideReason?'<span class="ov-badge">Overridden</span>':'')+'</td>';
-          html += '<td><span class="dot '+h(r._laneTag)+'"></span>'+h(r._laneTag)+'</td>';
-          html += '<td>'+h(state.groupBy==='source'? r.Parish : r._sourceShort)+'</td>';
-          html += '<td><span class="pill '+h(r._code)+'" title="'+h(r.CodeEnfDetail||r._code)+'">'+h(r._code)+'</span></td>';
-          html += '<td>'+h(r.Stage)+'</td>';
-          html += '<td class="mono'+(r._profit!=null&&r._profit<0?' money neg':'')+'">'+money(r._ask)+' \u2192 '+money(r._profit)+'</td>';
-          html += '<td class="na '+late+'">'+h(r['Next Action Date']||'')+' \u00b7 '+h(r['Next Action']||'')+'</td>';
-          html += '</tr>';
-        });
-        html += '</tbody></table>';
-      }
-    });
-    html += '<div class="footer">Showing '+data.shown+' of '+data.total+' \u00b7 TEST COPY only</div>';
+    if(state.propLayout==='grid'){
+      var cols = gridColumns(rows);
+      html += '<div class="kanban">';
+      cols.forEach(function(col){
+        html += '<section class="kcol '+col.id+'"><div class="kcol-h">'+h(col.label)+' <span class="n">'+col.items.length+'</span></div><div class="kcol-b">';
+        if(!col.items.length) html += '<div class="empty">'+(col.id==='offer'?'No offers out.':col.id==='contract'?'No contracts.':'None in this stage.')+'</div>';
+        col.items.forEach(function(r){ html += kcard(r); });
+        html += '</div></section>';
+      });
+      html += '</div>';
+    } else {
+      var used={};
+      rows.forEach(function(r){ used[r.PropertyID]=true; });
+      (data.groups||[]).forEach(function(g){
+        var grows=g.rows.filter(function(r){ return used[r.PropertyID]; });
+        if(!grows.length) return;
+        var collapsed = !!state.collapsed[g.key];
+        html += '<div class="band" data-band="'+h(g.key)+'">'+(collapsed?'\u25b6 ':'\u25bc ')+h(g.key)+' \u00b7 '+grows.length+' properties';
+        html += '<span>'+(g.citedLien?g.citedLien+' cited/lien \u00b7 ':'')+'Value '+money(g.ask)+' \u00b7 Spread '+money(g.profit)+' \u00b7 '+g.overdue+' overdue</span></div>';
+        if(!collapsed){
+          html += '<table class="list"><thead><tr><th>Property</th><th>Lane</th><th>'+(state.groupBy==='source'?'Parish':'Source')+'</th><th>Code enf</th><th>Stage</th><th>Value \u2192 Spread</th><th>Next action</th></tr></thead><tbody>';
+          grows.forEach(function(r){
+            var late = r._overdue ? ' late' : '';
+            html += '<tr data-open="'+h(r.PropertyID)+'">';
+            html += '<td class="addr"><b>'+h(r.Address)+' <i>'+h(r._parishAbbr)+'</i></b>'+(r._overridden||r.GateOverrideReason?'<span class="ov-badge">Overridden</span>':'')+'</td>';
+            html += '<td><span class="dot '+h(r._laneTag)+'"></span>'+h(r._laneTag)+'</td>';
+            html += '<td>'+h(state.groupBy==='source'? r.Parish : r._sourceShort)+'</td>';
+            html += '<td><span class="pill '+h(r._code)+'">'+h(r._code)+'</span></td>';
+            html += '<td>'+h(r.Stage)+'</td>';
+            html += '<td class="mono'+(r._profit!=null&&r._profit<0?' money neg':'')+'">'+money(r._ask)+' \u2192 '+money(r._profit)+'</td>';
+            html += '<td class="na '+late+'">'+h(r['Next Action Date']||'')+' \u00b7 '+hx(r['Next Action']||'')+'</td>';
+            html += '</tr>';
+          });
+          html += '</tbody></table>';
+        }
+      });
+    }
+    html += '<div class="footer">Showing '+rows.length+' of '+data.total+' \u00b7 TEST COPY only</div>';
     document.getElementById('content').innerHTML = html;
-    document.getElementById('gParish').onclick=function(){ state.groupBy='parish'; draw(); };
-    document.getElementById('gSource').onclick=function(){ state.groupBy='source'; draw(); };
-    document.getElementById('clearChips').onclick=function(e){ e.preventDefault(); state.codes=[]; state.lanes=[]; draw(); };
-    document.querySelectorAll('[data-code]').forEach(function(b){ b.onclick=function(){ var c=b.getAttribute('data-code'); var i=state.codes.indexOf(c); if(i>=0) state.codes.splice(i,1); else state.codes.push(c); draw(); }; });
-    document.querySelectorAll('[data-lane]').forEach(function(b){ b.onclick=function(){ var c=b.getAttribute('data-lane'); var i=state.lanes.indexOf(c); if(i>=0) state.lanes.splice(i,1); else state.lanes.push(c); draw(); }; });
-    document.querySelectorAll('[data-band]').forEach(function(b){ b.onclick=function(){ var k=b.getAttribute('data-band'); state.collapsed[k]=!state.collapsed[k]; draw(); }; });
-    document.querySelectorAll('[data-view]').forEach(function(b){ b.onclick=function(){
-      var v=(data.views||[]).filter(function(x){return x.ViewID===b.getAttribute('data-view');})[0];
-      if(!v) return;
-      var chips={}; try{ chips=JSON.parse(v.ChipsJSON||'{}'); }catch(e){}
-      state.groupBy=v.GroupBy||'parish'; state.codes=chips.codes||[]; state.lanes=chips.lanes||[]; state.q=chips.q||'';
-      document.getElementById('search').value=state.q; draw();
-    }; });
-    var sv=document.getElementById('saveView');
-    if(sv) sv.onclick=function(){ var name=prompt('Name this view'); if(!name) return; api('crmSaveView',{name:name,groupBy:state.groupBy,codes:state.codes,lanes:state.lanes,q:state.q}).then(function(){ toast('View saved'); draw(); }).catch(function(e){ toast(e.message); }); };
+    bindPropertyFilters(data);
   });
 }
 
@@ -536,50 +741,78 @@ function viewProperty(){
     var p=data.property, g=data.gate;
     document.getElementById('title').textContent = p.Address;
     document.getElementById('subtitle').textContent = (p.Parish||'')+' \u00b7 '+(p._sourceKey||p['Lead Source']||'');
+    var stages=['Researching','Contacted','Negotiating','Offer Made','Under Contract','On Hold'];
+    var stageOpts=stages.map(function(s){ return '<option'+(p.Stage===s?' selected':'')+'>'+s+'</option>'; }).join('');
+    var pipeMap={research:'Researching',inplay:'Contacted',hold:'On Hold',offer:'Offer',contract:'Contract',closed:'Contract'};
+    var pipeSteps=['Researching','Contacted','On Hold','Offer','Contract'];
+    var pipeOn=pipeMap[p._board||'research']||'Researching';
+    var acts=activityItems(data);
     var html='';
     html += '<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap">';
     html += '<button class="btn sm" data-go="properties">\u2190 All Properties</button>';
+    html += '<select id="naStage">'+stageOpts+'</select>';
+    if(p._sourceKey) html += '<span class="src-badge">Source \u00b7 '+h(p._sourceShort||p._sourceKey)+'</span>';
     html += '<span class="pill '+h(p._code)+'">'+h(p._code)+'</span>';
     html += '<span class="dot '+h(p._laneTag)+'"></span>'+h(p._lane);
+    if(p._overdue) html += '<span class="pill Lien">Overdue</span>';
     if(g.pass) html += '<span class="lock ok">'+(g.overridden?'Override \u00b7 Ready':'Ready to call')+'</span>';
     else html += '<span class="lock">Not ready to call \u00b7 '+g.done+'/7</span>';
     html += '</div>';
     html += '<div class="shortcuts"><a href="#title-sec">Title</a><a href="#players-sec">Players</a><a href="#leverage-sec">Leverage</a><a href="#control-sec">Control</a><a href="#profit-sec">Profit</a></div>';
-    html += '<div class="gate-wrap"><div class="gate-k">Ready to<br>Call</div><div class="gate">';
-    (g.items||[]).forEach(function(it,i){
-      html += '<div class="gitem '+(it.done?'done':'miss')+'"><div class="gl">'+(i+1)+'. '+h(it.label)+'</div><div class="gs">'+(it.done?'Done':'Missing')+'</div></div>';
-    });
-    html += '</div></div>';
+
     var proposed=(data.findings||[]).filter(function(f){ return f.Status==='Proposed'; });
-    html += '<div class="finds"><strong>Findings to review</strong><div style="color:var(--muted);font-size:11px;margin-top:4px">Accept records the review and stamps a property field when the finding names one.</div>';
-    if(!proposed.length) html += '<div class="empty" style="margin-top:6px">No pending bot findings. Accepted findings already stamp the field and stay in the log.</div>';
+    var findingsHtml='<div class="finds"><strong>Findings to review</strong><div style="color:var(--muted);font-size:11px;margin-top:4px">Accept records the review and stamps a property field when the finding names one.</div>';
+    if(!proposed.length) findingsHtml += '<div class="empty" style="margin-top:4px">No pending bot findings.</div>';
     proposed.forEach(function(f){
-      html += '<div style="margin-top:8px"><div style="color:var(--muted);font-size:11px">'+h(f.Source)+' \u00b7 '+h(f.Area)+' \u00b7 '+h(f.Timestamp)+'</div><div>'+h(f.Finding)+'</div>';
-      html += '<div class="form-row"><button class="btn sm primary" data-acc="'+h(f.LogID)+'">Accept</button><button class="btn sm" data-rej="'+h(f.LogID)+'">Reject</button></div></div>';
+      findingsHtml += '<div style="margin-top:8px"><div style="color:var(--muted);font-size:11px">'+h(f.Source)+' \u00b7 '+h(f.Area)+' \u00b7 '+h(f.Timestamp)+'</div><div>'+hx(f.Finding)+'</div>';
+      findingsHtml += '<div class="form-row"><button class="btn sm primary" data-acc="'+h(f.LogID)+'">Accept</button><button class="btn sm" data-rej="'+h(f.LogID)+'">Reject</button></div></div>';
     });
-    html += '</div>';
+    findingsHtml += '</div>';
+
     function sec(title, status, body, extraClass){ var id=title.toLowerCase()+'-sec'; return '<section class="panel '+(extraClass||'')+'" id="'+id+'"><div class="sec-h"><h3>'+title+'</h3><span class="statchip">'+h(status||'')+'</span></div>'+body+'</section>'; }
+
+    var propertyPanel = '<section class="panel" id="property-sec"><div class="sec-h"><h3>Property</h3><span class="statchip">'+h(p.Parish||'')+'</span></div>'+
+      '<div class="kv"><div class="kk">Parish</div><div>'+h(p.Parish||'\u2014')+'</div>'+
+      '<div class="kk">Source</div><div>'+h(p._sourceKey||p['Lead Source']||'\u2014')+'</div>'+
+      '<div class="kk">Lane</div><div>'+h(p._lane||'\u2014')+'</div>'+
+      '<div class="kk">Code enf</div><div>'+h(p._code)+(p.CodeEnfDetail?' \u00b7 '+h(p.CodeEnfDetail):'')+'</div>'+
+      '<div class="kk">Tax bill</div><div>'+h(p['Tax Bill #']||'\u2014')+' \u00b7 owed '+h(p['Taxes Owed']||'\u2014')+'</div></div>'+
+      '<div class="money3"><div class="m"><s>As-is</s><b>'+h(p['As-Is Value']||money(p._ask))+'</b></div><div class="m"><s>ARV</s><b>'+h(p.ARV||'\u2014')+'</b></div><div class="m"><s>Spread</s><b>'+(p._profit!=null?money(p._profit):'\u2014')+'</b></div></div></section>';
+
+    var gatePanel = '<section class="panel" id="ready-sec"><div class="sec-h"><h3>Ready to Call</h3><span class="statchip">'+g.done+'/7</span></div><div class="gate">';
+    (g.items||[]).forEach(function(it,i){
+      gatePanel += '<div class="gitem '+(it.done?'done':'miss')+'"><div class="gl">'+(i+1)+'. '+h(it.label)+'</div><div class="gs">'+(it.done?'Done':'Missing')+'</div></div>';
+    });
+    gatePanel += '</div></section>';
+
+    var pipePanel = '<section class="panel" id="pipeline-sec"><div class="sec-h"><h3>Acquisition pipeline</h3></div><div class="pipe">';
+    pipeSteps.forEach(function(s){ pipePanel += '<span class="bubble'+(s===pipeOn?' on':'')+'">'+s+'</span>'; });
+    pipePanel += '</div></section>';
+
+    html += '<div class="prop-workspace"><div class="prop-main">';
+    html += findingsHtml;
     html += '<div class="grid5">';
+    html += propertyPanel;
+    html += sec('Players', p.Players_Status||'',
+      playerList(data.interests, data.contacts)+addForm('interest')+
+      '<div class="empty" style="margin-top:8px">Skip-trace numbers stay hidden until you say so on that lead. Do not contact lienholders.</div>');
+    html += gatePanel;
     html += sec('Title', p.Title_Status||'In progress',
       '<div class="kv"><div class="kk">Owner of record</div><div>'+h(p['Owner(s) of record']||'Not yet researched. Confirm the assessor owner.')+'</div>'+
       '<div class="kk">Verdict</div><div>'+h(p['Title Verdict']||'Not set. A late tax bill or a death is not automatically a defect.')+'</div>'+
       '<div class="kk">Tax bill</div><div>'+h(p['Tax Bill #']||'\u2014')+' \u00b7 owed '+h(p['Taxes Owed']||'\u2014')+'</div></div>'+
       lienTable(data.liens)+
       addForm('lien'));
-    html += sec('Players', p.Players_Status||'',
-      playerList(data.interests, data.contacts)+addForm('interest')+
-      '<div class="empty" style="margin-top:8px">Skip-trace numbers stay hidden until you say so on that lead. Do not contact lienholders.</div>');
     html += sec('Leverage', p.Leverage_Status||'',
       '<div class="kv"><div class="kk">Clock</div><div>'+h((p['Deadline Type']||'')+' '+(p['Deadline Date']||'No deadline on file'))+'</div>'+
       '<div class="kk">Summary</div><div>'+h(p['Leverage Summary']||'Write the pressure points once title and players are clearer.')+'</div>'+
-      '<div class="kk">Call reason</div><div>'+h(p['Call Reason']||p.CallReason||'')+'</div></div>'+
+      '<div class="kk">Call reason</div><div>'+hx(p['Call Reason']||p.CallReason||'')+'</div></div>'+
       '<div class="form-row"><input id="callReason" placeholder="One-line reason for the call" style="flex:1" value="'+h(p['Call Reason']||'')+'"><button class="btn sm primary" id="saveReason">Save reason</button></div>');
     html += sec('Control', p.Stage||'',
       '<div class="kv"><div class="kk">Stage</div><div>'+h(p.Stage)+'</div>'+
-      '<div class="kk">Next action</div><div>'+h(p['Next Action']||'')+' \u00b7 '+h(p['Next Action Date']||'')+'</div></div>'+
+      '<div class="kk">Next action</div><div>'+hx(p['Next Action']||'')+' \u00b7 '+h(p['Next Action Date']||'')+'</div></div>'+
       '<div class="form-row"><input id="naText" placeholder="Next action" style="flex:1" value="'+h(p['Next Action']||'')+'">'+
       '<input id="naDate" type="date" value="'+h((p['Next Action Date']||'').slice(0,10))+'">'+
-      '<select id="naStage"><option>Researching</option><option>Contacted</option><option>Negotiating</option><option>Offer Made</option><option>Under Contract</option><option>On Hold</option></select>'+
       '<button class="btn sm primary" id="saveStage">Set stage</button></div>'+
       '<p class="empty" style="margin-top:8px">A stage change needs a next action and a date by default. The gate is the default; an override is logged; Push to dialer can send any lead.</p>');
     html += sec('Profit', p.Profit_Status||'Partial',
@@ -587,6 +820,32 @@ function viewProperty(){
       '<div class="kk">ARV</div><div>'+h(p.ARV||'Needs appraisal')+'</div>'+
       '<div class="kk">Exit</div><div>'+h(p['Exit Strategy']||'Not chosen yet')+'</div></div>', 'wide');
     html += '</div>';
+    html += pipePanel;
+    html += '</div>';
+
+    html += '<aside class="prop-side">';
+    html += '<div class="rsec"><h3>Tasks &amp; follow-up</h3>';
+    if(p['Next Action']){
+      html += '<div class="task'+(p._overdue?' late':'')+'"><b>'+hx(p['Next Action'])+'</b><span>'+(p['Next Action Date']?('Due '+h(p['Next Action Date'])):'No date')+(p._overdue?' \u00b7 overdue':'')+'</span></div>';
+    } else {
+      html += '<div class="empty">No next action yet. Set one when you change stage.</div>';
+    }
+    html += '</div>';
+    html += '<div class="rsec"><h3>Activity timeline</h3>';
+    if(!acts.length) html += '<div class="empty">No activity yet. Findings and saved notes will show up here.</div>';
+    else {
+      html += '<div class="tl">';
+      acts.forEach(function(a){
+        html += '<div class="ev"><div class="dot"></div><div><p>'+hx(a.text)+'</p><em>'+h(a.t)+(a.who?' \u00b7 '+h(a.who):'')+'</em></div></div>';
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+    html += '<div class="composer"><h3 style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px">Notes</h3>';
+    html += '<textarea id="noteBox" placeholder="Add a note\u2026">'+h(p.Notes||'')+'</textarea>';
+    html += '<div class="form-row" style="justify-content:flex-end"><button class="btn sm primary" id="saveNote">Save note</button></div></div>';
+    html += '</aside></div>';
+
     html += '<div class="sticky-bar">';
     html += '<button class="btn primary" id="pushDialer">Push to dialer</button>';
     html += '<button class="btn" id="override">Log gate override</button>';
@@ -594,11 +853,17 @@ function viewProperty(){
     if(g.overridden||p.GateOverrideReason) html += '<span class="ov-badge">Overridden: READY_GATE</span>';
     html += '</div>';
     document.getElementById('content').innerHTML=html;
+    var bar=document.querySelector('#content .sticky-bar');
+    if(bar) document.querySelector('.main').appendChild(bar);
     if(location.hash.indexOf('override')>=0){ setTimeout(function(){ document.getElementById('override').click(); }, 200); }
     document.getElementById('saveReason').onclick=function(){ api('crmSaveFields',{propertyId:p.PropertyID,fields:{'Call Reason':document.getElementById('callReason').value, CallReasonWritten: document.getElementById('callReason').value?'Y':''}}).then(function(){ toast('Reason saved'); viewProperty(); }); };
     document.getElementById('saveStage').onclick=function(){
       api('crmChangeStage',{propertyId:p.PropertyID, stage:document.getElementById('naStage').value, nextAction:document.getElementById('naText').value, nextActionDate:document.getElementById('naDate').value})
         .then(function(d){ if(d&&d.needsOverride) return; toast('Stage updated'); viewProperty(); }).catch(function(e){ toast(e.message); });
+    };
+    document.getElementById('saveNote').onclick=function(){
+      api('crmSaveFields',{propertyId:p.PropertyID,fields:{Notes:document.getElementById('noteBox').value}})
+        .then(function(){ toast('Note saved'); viewProperty(); }).catch(function(e){ toast(e.message); });
     };
     document.getElementById('override').onclick=function(){
       api('crmGateOverride',{propertyId:p.PropertyID})
@@ -669,7 +934,7 @@ function sectionList(title, rows){
   rows.forEach(function(r){
     html += '<div class="today-row" data-open="'+h(r.PropertyID)+'"><div><b>'+h(r.Address)+'</b>'+(r._overridden||r.GateOverrideReason?'<span class="ov-badge">Overridden</span>':'')+'<div style="color:var(--muted);font-size:11px">'+h(r.Stage)+'</div></div>';
     html += '<button class="btn sm go" data-push="'+h(r.PropertyID)+'">\u2192 Dialer</button>';
-    html += '<div class="act '+(r._overdue?'late':'')+'">'+h(r['Next Action Date']||'')+' \u00b7 '+h(r['Next Action']||'')+'</div></div>';
+    html += '<div class="act '+(r._overdue?'late':'')+'">'+h(r['Next Action Date']||'')+' \u00b7 '+hx(r['Next Action']||'')+'</div></div>';
   });
   return html;
 }
@@ -679,7 +944,7 @@ function viewBoard(){
     function col(title, rows, empty){
       var s='<div class="lane"><h2>'+title+' \u00b7 '+(rows||[]).length+'</h2><div class="lane-cards">';
       if(!rows||!rows.length) s += '<div class="empty">'+(empty||'None')+'</div>';
-      (rows||[]).forEach(function(r){ s += '<article class="card'+(r._overdue?' overdue':'')+'" data-open="'+h(r.PropertyID)+'"><b>'+h(r.Address)+'</b><div style="color:var(--muted);font-size:11px;margin-top:3px">'+h(r.Stage)+' \u00b7 '+h(r._sourceShort||'')+'</div><div class="next '+(r._overdue?'late':'')+'">'+h(r['Next Action Date']||'')+' \u00b7 '+h(r['Next Action']||'')+'</div></article>'; });
+      (rows||[]).forEach(function(r){ s += '<article class="card'+(r._overdue?' overdue':'')+'" data-open="'+h(r.PropertyID)+'"><b>'+h(r.Address)+'</b><div style="color:var(--muted);font-size:11px;margin-top:3px">'+h(r.Stage)+' \u00b7 '+h(r._sourceShort||'')+'</div><div class="next '+(r._overdue?'late':'')+'">'+h(r['Next Action Date']||'')+' \u00b7 '+hx(r['Next Action']||'')+'</div></article>'; });
       return s+'</div></div>';
     }
     var html='<p style="color:var(--muted);margin-bottom:10px">Three lanes. Offer and contract stay distinct. A stage change still needs a next action.</p>';
